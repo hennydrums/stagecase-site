@@ -42,6 +42,7 @@ const N = [
     kids: [
       { t: 'Morningstar MC6', s: { de: 'Fußschalter', en: 'Foot switch' }, p: { de: 'Looper aufnehmen, Szenen starten, Songs wechseln – mit dem Fuß, ohne die Hände vom Instrument zu nehmen.', en: 'Record loopers, start scenes, change songs – by foot, hands stay on the instrument.' } },
       { t: 'AKAI LPD8', s: { de: 'Pad = Looper', en: 'Pad = looper' }, p: { de: 'Jedes Pad steuert einen Looper, die Beleuchtung zeigt, ob er aufnimmt, spielt oder wartet.', en: 'Each pad runs one looper; the lights show whether it is recording, playing or waiting.' } },
+      { t: 'Roland SPD-SX', s: { de: 'Looper per Pad', en: 'Loopers by pad' }, p: { de: 'Die Pads starten und stoppen Looper – mit den Sticks, ohne den Groove zu verlassen.', en: 'The pads start and stop loopers – with your sticks, without leaving the groove.' } },
       { t: 'Korg nanoKONTROL2', s: { de: 'Fader & Tasten', en: 'Faders & buttons' }, p: { de: 'Fader, Regler und Tasten für Looper und Pegel – kompakt auf dem Tisch oder am Ständer.', en: 'Faders, knobs and buttons for loopers and levels – compact on the desk or a stand.' } },
       { t: { de: 'Weitere Controller', en: 'More controllers' }, s: { de: 'per MIDI', en: 'via MIDI' }, extra: true, p: { de: 'Jeder MIDI-Controller mit Noten oder CCs lässt sich zuordnen.', en: 'Any MIDI controller sending notes or CCs can be mapped.' } },
     ] },
@@ -55,8 +56,8 @@ const N = [
       { t: { de: 'Weitere MIDI-Geräte', en: 'More MIDI devices' }, s: { de: 'Programmwechsel', en: 'Program change' }, extra: true, p: { de: 'Alles, was Programmwechsel oder SysEx versteht, kann sein Preset je Song oder Szene bekommen.', en: 'Anything that understands program change or SysEx can get its preset per song or scene.' } },
     ] },
   { id: 'mix', t: { de: 'In-Ear-Pulte', en: 'In-ear mixers' }, s: { de: 'Monitor-Mixe', en: 'Monitor mixes' }, x: .84, y: -.14, cat: 'mix',
-    p: { de: 'Jeder Musiker stellt seinen In-Ear- oder Monitormix selbst ein, direkt aus der StageCase-Oberfläche.',
-         en: 'Every musician sets their own in-ear or monitor mix, right from the StageCase screen.' },
+    p: { de: 'In-Ear-Mix direkt am Monitorpult: Jeder Musiker regelt seinen Mix selbst auf dem Tablet – ohne Umweg über den Techniker.',
+         en: 'In-ear mix straight from the monitor desk: every musician sets their own mix on their tablet – no detour via the engineer.' },
     kids: [
       { t: 'Soundcraft Ui24R', s: { de: 'Digitalpult', en: 'Digital mixer' }, p: { de: 'Monitor- und In-Ear-Mixe pro Musiker, direkt vom Tablet.', en: 'Monitor and in-ear mixes per musician, right from the tablet.' } },
       { t: 'PreSonus StudioLive 32R', s: { de: 'Stagebox-Pult', en: 'Stage box mixer' }, p: { de: 'Hängt im selben Monitor-Bild wie das Ui24R.', en: 'Lives in the same monitor view as the Ui24R.' } },
