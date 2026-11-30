@@ -119,8 +119,18 @@
   .u-legend button:hover, .u-legend button.on { color: var(--fg); border-color: rgba(255,255,255,.25); }
   .u-legend i { width: 8px; height: 8px; border-radius: 50%; }
   #uni button:focus-visible, .u-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-  #uni + .wrap .hero { padding-top: 34px; }
-  @media (max-width: 700px) { #uni { height: 640px; } .u-legend { display: none; } .u-card p { font-size: 13px; } }
+  #uni canvas { z-index: 1; }
+  /* Text läuft wie ein Filmabspann schräg in die Tiefe, hinter den Sternen */
+  .u-crawl { position: absolute; inset: 0; z-index: 0; overflow: hidden; perspective: 300px; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 55%); mask-image: linear-gradient(to bottom, transparent 4%, #000 55%); }
+  .u-crawl .in { position: absolute; left: 50%; top: 100%; width: min(760px, 88%); text-align: center; transform-origin: 50% 0;
+    animation: u-crawl 52s linear infinite; opacity: .36; }
+  .u-crawl h1 { font: 800 clamp(26px, 3.8vw, 46px)/1.08 "Avenir Next", -apple-system, Helvetica, Arial; letter-spacing: -.02em; margin: 0 0 .7em; color: #f2f2f2; }
+  .u-crawl .sub { font: 700 clamp(15px, 1.9vw, 22px)/1.45 "Avenir Next", -apple-system, Helvetica, Arial; color: #ffd98a; margin: 0; max-width: none; }
+  @keyframes u-crawl { from { transform: translateX(-50%) rotateX(36deg) translateY(2%); } to { transform: translateX(-50%) rotateX(36deg) translateY(-380%); } }
+  @media (prefers-reduced-motion: reduce) { .u-crawl .in { animation: none; transform: translateX(-50%) rotateX(36deg) translateY(-160%); } }
+  #uni + .wrap .ask { margin-top: 34px; }
+  @media (max-width: 700px) { #uni { height: 640px; } .u-card p { font-size: 13px; } }
 </style>
 <script>
   // fruehere Startseite liegt jetzt unter live/ -- alte Links wie stagecase.app/#preise dorthin
@@ -210,16 +220,15 @@
 </div></header>
 
 <section id="uni" aria-label="StageCase-Universum: StageCase, StageCase Go, StageCase Player und alles, was daran angeschlossen ist">
+  <div class="u-crawl"><div class="in">
+    <h1 data-en="The musical director for your band – &lt;em&gt;with or without a DAW.&lt;/em&gt;">Der Musical Director für deine Band – <em>mit oder ohne DAW.</em></h1>
+    <p class="sub" data-en="Setlist, click, lead sheet, in-ear, lights and devices – everything follows the song. On the Mac and on every tablet in the room.">Setliste, Click, Lead Sheet, In-Ear, Licht und Geräte – alles folgt dem Song. Auf dem Mac und auf jedem Tablet im Raum.</p>
+  </div></div>
   <canvas aria-hidden="true"></canvas>
-  <div class="u-ui"><div class="u-card" aria-live="polite"></div><div class="u-legend"></div></div>
+  <div class="u-ui"><div class="u-card" aria-live="polite" hidden></div></div>
 </section>
 
 <div class="wrap">
-  <section class="hero">
-    <div class="marks"><svg><use href="#m-sc"/></svg><svg><use href="#m-go"/></svg></div>
-    <h1 data-en="The musical director for your band – &lt;em&gt;with or without a DAW.&lt;/em&gt;">Der Musical Director für deine Band – <em>mit oder ohne DAW.</em></h1>
-    <p class="sub" data-en="Setlist, click, lead sheet, in-ear, lights and devices – everything follows the song. On the Mac and on every tablet in the room.">Setliste, Click, Lead Sheet, In-Ear, Licht und Geräte – alles folgt dem Song. Auf dem Mac und auf jedem Tablet im Raum.</p>
-  </section>
 
   <p class="ask" data-en="How do you play live?">Wie spielt ihr live?</p>
   <div class="pick">

@@ -3,7 +3,7 @@
 // Sprache folgt <html lang> (die Seite schaltet DE/EN um). Läuft nur, solange der Abschnitt sichtbar ist.
 (() => {
 const box = document.getElementById('uni'); if (!box) return;
-const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), card = box.querySelector('.u-card'), leg = box.querySelector('.u-legend');
+const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), card = box.querySelector('.u-card');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FD = '"Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
 const de = () => (document.documentElement.lang || 'de').startsWith('de');
@@ -130,10 +130,8 @@ let sel = null, hov = null, open = null, hovG = null;
 const cur = () => open || hovG;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
-  const n = sel; card.style.borderColor = n ? rgba(n.col, .45) : '';
-  if (!n) { card.innerHTML = de()
-    ? `<div class="k">Das StageCase-Universum</div><p>In der Mitte StageCase, daneben Go und der Player. Die Sternhaufen öffnen sich, wenn du mit der Maus darüberfährst oder sie antippst.</p>`
-    : `<div class="k">The StageCase universe</div><p>StageCase in the middle, Go and the Player beside it. The star clusters open when you hover over them or tap them.</p>`; return; }
+  const n = sel; card.hidden = !n; if (!n) { card.innerHTML = ''; return; }
+  card.style.borderColor = rgba(n.col, .45);
   if (n.parent) { card.innerHTML = `<div class="k"><button type="button" class="u-back">‹ ${esc(L(n.parent.t))}</button>${esc(L(n.s))}</div><h3>${esc(L(n.t))}</h3><p>${esc(L(n.p))}</p>`;
     card.querySelector('.u-back').onclick = () => { sel = n.parent; render(); }; return; }
   const kick = n.cat === 'core' ? L(n.s) : L(CAT[n.cat].n) + ' · ' + (n.kids ? n.kids.length + (de() ? ' Sterne' : ' stars') : L(n.s));
@@ -143,21 +141,15 @@ function render() {
   card.innerHTML = h;
   card.querySelectorAll('.u-kids button').forEach(b => b.onclick = () => { open = n; sel = n.kids[+b.dataset.i]; render(); });
 }
-function legend() {
-  leg.innerHTML = Object.entries(CAT).map(([k, v]) => `<button type="button" data-cat="${k}"><i style="background:${k === 'core' ? 'linear-gradient(90deg,#34c759,#0a84ff,#bf5af2)' : v.c}"></i>${esc(L(v.n))}</button>`).join('');
-  leg.querySelectorAll('button').forEach(b => b.onclick = () => { const n = N.find(x => x.cat === b.dataset.cat); choose(sel === n ? null : n, true); });
-  mark();
-}
-const mark = () => leg.querySelectorAll('button').forEach(b => b.classList.toggle('on', !!sel && b.dataset.cat === (sel.parent || sel).cat));
 function choose(n, fresh) {
   if (!n) { sel = null; open = null; }
   else if (n.parent) sel = n;
   else if (n.kids) { if (!fresh && open === n && sel === n) { open = null; sel = null; } else { open = n; sel = n; } }
   else { sel = n === sel ? null : n; open = null; }
-  mark(); render();
+  render();
 }
-render(); legend();
-new MutationObserver(() => { render(); legend(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+render();
+new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
 function rad(n) { return n.cat === 'core' ? 62 * n.r * U : n.kids ? 11 * U : n.parent ? 5.5 * U : 7 * U; }
 function at(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
