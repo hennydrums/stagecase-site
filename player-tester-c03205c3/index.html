@@ -10,7 +10,7 @@
 <link rel="icon" href="../icon-512.png">
 <style>
   /* Anleitung fuer die Tester des StageCase Player (iPad). Nur ueber den Link erreichbar: nicht verlinkt, nicht in sitemap.xml, noindex. */
-  :root { color-scheme: dark; --bg: #0b0b0d; --card: #141416; --line: #2a2a2f; --fg: #f2f2f2; --dim: #b4b4bc; --faint: #6b6b74; --or: #ff9f0a; --pu: #bf5af2; --ok: #34c759; }
+  :root { color-scheme: dark; --bg: #0b0b0d; --card: #141416; --line: #2a2a2f; --fg: #f2f2f2; --dim: #b4b4bc; --faint: #6b6b74; --or: #ff9f0a; --pu: #bf5af2; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); }
   body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; padding: 0 16px 48px; }
@@ -26,10 +26,6 @@
   figure { margin: 14px 0 20px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
   figcaption { color: var(--faint); font-size: 13.5px; margin-top: 6px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--dim); font-weight: 600; }
-  td.f { word-break: break-all; }
   .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; color: var(--dim); }
   footer { color: var(--faint); font-size: 13px; margin-top: 44px; }
 </style>
@@ -42,63 +38,58 @@
 </header>
 
 <h2>1. Installieren</h2>
-<p>Den StageCase Player bekommst du über TestFlight, Apples App für Testversionen.</p>
 <ol>
   <li>Lade auf dem iPad die App <b>TestFlight</b> aus dem App Store.</li>
   <li>Öffne den Einladungslink, den du von uns bekommen hast, und tippe auf <b>Akzeptieren</b>.</li>
   <li>Tippe in TestFlight bei StageCase Player auf <b>Installieren</b>.</li>
 </ol>
-<p>Neue Testversionen erscheinen ebenfalls in TestFlight. Tippe dann einfach auf <b>Aktualisieren</b>.</p>
+<p>Beim ersten Start ist schon das <b>StageCase Demo</b> mit drei Songs dabei. Damit kannst du sofort loslegen. Wie du das ScarletTones-Projekt dazuholst, steht in Abschnitt 5.</p>
 
-<h2>2. Erster Start</h2>
-<p>Beim ersten Start bringt die App schon ein Paket mit: <b>StageCase Demo</b> mit drei Songs und Aufnahmen. So kannst du sofort ausprobieren, ohne etwas herunterzuladen.</p>
-<p>Über die Startseite mit den Kacheln erreichst du alle Seiten. Zur Startseite kommst du mit dem runden Logo oben links.</p>
-<figure><img src="img/1-start.jpg" width="1400" height="973" alt="Startseite des StageCase Player mit den Kacheln Arrangement, Setlisten, Lead Sheet, Geräte, Datenaustausch und Einstellungen" loading="lazy"><figcaption>Die Startseite</figcaption></figure>
-<p>Fragt das iPad nach <b>Lokales Netzwerk</b>, erlaube es bitte. Das brauchen die Bühnen-Displays im WLAN.</p>
-
-<h2>3. Das ScarletTones-Projekt öffnen</h2>
-<p>Das ScarletTones-Projekt besteht aus zwei Dateien, die zusammengehören:</p>
-<table>
-  <tr><th>Datei</th><th>Inhalt</th><th>Größe</th></tr>
-  <tr><td class="f">GesamtProjekt ScarletTones_OhneVideos2.scpack</td><td>Setlisten, Songs, Abschnitte, Geräte-Kits</td><td>ca. 2 MB</td></tr>
-  <tr><td class="f">GesamtProjekt ScarletTones_OhneVideos2.scmedia</td><td>Aufnahmen (Playback, Stems)</td><td>ca. 290 MB</td></tr>
-</table>
-<p>Ohne die .scmedia läuft alles außer dem Playback. Click und Ansagen gibt es trotzdem.</p>
-<p><b>Dateien aufs iPad holen:</b> Den Link zum Ordner bekommst du von uns zusammen mit dieser Anleitung. Lade beide Dateien in die App <b>Dateien</b> herunter, zum Beispiel nach „Auf meinem iPad“. Warte, bis die große .scmedia ganz geladen ist. Ein Wolken-Symbol neben dem Namen heißt: noch nicht geladen.</p>
-<p><b>Im Player öffnen:</b></p>
-<ol>
-  <li>Tippe auf der Startseite auf <b>Datenaustausch</b>. Rechts unter <b>Empfangen</b> stehen die Pakete auf deinem iPad.</li>
-  <li>Tippe auf <b>Datei wählen …</b>, wähle <b>beide</b> Dateien aus (oben rechts auf „Auswahl“ tippen, dann beide antippen) und tippe auf <b>Öffnen</b>. Das Paket erscheint dann in der Liste.
-    <figure><img src="img/2-datenaustausch.jpg" width="1400" height="973" alt="Datenaustausch: unter Empfangen stehen das ScarletTones-Paket und das Demo, darunter Datei wählen" loading="lazy"></figure></li>
-  <li>Tippe beim ScarletTones-Paket auf <b>Öffnen</b>. Darunter erscheint eine Vorschau mit allen Songs und Setlisten.
-    <figure><img src="img/3-vorschau.jpg" width="1400" height="973" alt="Vorschau des ScarletTones-Pakets mit den Songs" loading="lazy"></figure></li>
-  <li>Scroll ganz nach unten und tippe auf <b>Übernehmen</b>. Danach steht dort zum Beispiel „Übernommen – 12 neu, 0 aktualisiert, 2 Setlisten“.
-    <figure><img src="img/4-uebernehmen.jpg" width="1400" height="973" alt="Ende der Vorschau mit den Setlisten und dem Knopf Übernehmen" loading="lazy"></figure></li>
-  <li>Tippe oben auf <b>Arrangement</b>. Dort siehst du die erste Setliste mit dem ersten Song.</li>
-</ol>
-<p>Per AirDrop geht es auch: Datei senden, auf dem iPad „Öffnen mit“ → StageCase Player.</p>
-
-<h2>4. Was du ausprobieren kannst</h2>
-<p>Am meisten hilft uns, wenn du einen Song so spielst wie auf einer Probe.</p>
-<figure><img src="img/5-arrangement.jpg" width="1400" height="973" alt="Arrangement: Setliste links, Abschnitte in der Mitte, Raster unten, Spuren rechts" loading="lazy"><figcaption>Arrangement: Setliste links, Abschnitte in der Mitte, oben Start, Skip und Click</figcaption></figure>
+<h2>2. Songs abspielen</h2>
+<p>Alles Wichtige passiert auf der Seite <b>Arrangement</b>. Links steht die Setliste, in der Mitte die Abschnitte des Songs, oben die Bedienleiste.</p>
+<figure><img src="img/8-play.jpg" width="1400" height="973" alt="Arrangement beim Abspielen: der Start-Knopf leuchtet grün, oben steht Einzähler" loading="lazy"><figcaption>Der Song läuft: Der Start-Knopf ist grün, oben steht der Einzähler.</figcaption></figure>
 <ul>
-  <li><b>Setliste und Songs:</b> Wähle eine Setliste, starte einen Song und spring zwischen Abschnitten und Songs hin und her.</li>
-  <li><b>Click, Ansagen, Playback:</b> Hör, ob alles im Takt bleibt und die Ansagen vor dem richtigen Abschnitt kommen.</li>
-  <li><b>Text und Akkorde:</b> Sieh dir das Lead Sheet beim Spielen an. Akkorde und Texte kannst du ändern.</li>
-  <li><b>Klang:</b> Unter Einstellungen › Click, Einzähler und Playback wählst du die Ausgabe (iPad-Lautsprecher, Kopfhörer oder USB-Interface) und legst Click, Ansagen und Playback auf Kanäle. Bei einem USB-Mischpult mit vielen Kanälen: Click und Playback auf Kanal 3 und höher, weil auf 1+2 auch andere Apps spielen.</li>
-  <li><b>Geräte:</b> Hast du MIDI-Geräte (Roland TD-27, SPD-SX, nanoKONTROL …), stecke sie an. Die Seite Geräte zeigt sie in einer Karte. Unten links öffnet der MIDI-Monitor, was gerade über MIDI läuft.</li>
-  <li><b>Änderungen zurück:</b> Unter Datenaustausch › Senden schickst du deine Änderungen als Datei zurück, zum Beispiel per AirDrop.</li>
+  <li><b>Song wählen:</b> Tippe links in der Setliste auf einen Song.</li>
+  <li><b>Start und Stopp:</b> Der grüne Knopf ▶ startet den Song mit Einzähler. Noch einmal tippen hält ihn an.</li>
+  <li><b>Springen:</b> Tippe einen Abschnitt in der Mitte an. Beim Spielen springt der Player am nächsten Takt dorthin, doppelt antippen startet dort.</li>
+  <li><b>Vor und zurück:</b> Die Pfeile oben springen zum vorigen oder nächsten Abschnitt, ganz außen zum vorigen oder nächsten Song.</li>
+  <li><b>Wiederholen:</b> ↻ spielt den laufenden Abschnitt noch einmal.</li>
 </ul>
-<figure><img src="img/6-einstellungen.jpg" width="1400" height="973" alt="Einstellungen: Interface, Click-Klang, Kanäle für Click, Ansagen, Playback und einzelne Stems" loading="lazy"><figcaption>Einstellungen: Ausgabe und Kanäle</figcaption></figure>
-<figure><img src="img/7-geraete.jpg" width="1400" height="973" alt="Geräte: Gerätesteuerung mit Player, Soundkarte und MIDI-Anschlüssen, unten links der MIDI-Monitor" loading="lazy"><figcaption>Geräte: hier ohne angeschlossene Geräte. Auf deinem iPad stehen dort deine Soundkarte und deine MIDI-Geräte.</figcaption></figure>
 
-<h2>5. Rückmeldung</h2>
+<h2>3. Sound einstellen</h2>
+<p>Unter <b>Einstellungen</b> (Kachel auf der Startseite, zur Startseite kommst du mit dem runden Logo oben links) legst du fest, wo was rauskommt.</p>
+<figure><img src="img/6-einstellungen.jpg" width="1400" height="973" alt="Einstellungen: Interface, Click-Klang, Kanäle für Click Band, Click Drummer, Ansagen, Playback und einzelne Stems" loading="lazy"><figcaption>Einstellungen › Click, Einzähler und Playback</figcaption></figure>
+<ul>
+  <li><b>Interface:</b> Mit „Automatisch“ nimmt der Player ein angestecktes USB-Audio-Interface, sonst den iPad-Lautsprecher oder Kopfhörer.</li>
+  <li><b>Click-Klang:</b> Wähle einen Klang und prüf ihn mit <b>Hörprobe</b>.</li>
+  <li><b>Kanäle und Lautstärke:</b> Für Click Band, Click Drummer, Ansagen und Playback wählst du je einen Ausgang (z. B. 1+2 oder 3) und stellst mit dem Regler die Lautstärke ein.</li>
+  <li><b>Stems einzeln:</b> Bass, Drums, Vocals usw. laufen normal „mit Playback“. Mit einem Interface mit mehr Ausgängen kannst du jeden Stem auf einen eigenen Ausgang legen.</li>
+  <li><b>Tipp für USB-Mischpulte:</b> Leg Click und Playback auf Kanal 3 und höher. Auf 1+2 spielen auch andere Apps des iPads (Musik, Spotify).</li>
+</ul>
+
+<h2>4. Spuren stummschalten</h2>
+<p>Rechts neben dem Arrangement stehen große Knöpfe für Playback, Ansagen, Click, Click Band und Click Drums. Ein Tipp schaltet die Spur stumm, der Knopf wird dann orange und zeigt <b>STUMM</b>. Noch ein Tipp schaltet sie wieder an.</p>
+<figure><img src="img/9-mute.jpg" width="1400" height="973" alt="Arrangement mit dem orangen Knopf STUMM PLAYBACK rechts oben" loading="lazy"><figcaption>Playback stumm: Der Knopf rechts oben ist orange.</figcaption></figure>
+<p>Einzelne Stems schaltest du im <b>Mixer</b> stumm (Knopf <b>MIXER</b> oben rechts). Dort hat jeder Stem einen Regler, <b>M</b> (stumm) und <b>S</b> (solo). Das gilt für den jeweiligen Song und bleibt gespeichert.</p>
+<figure><img src="img/10-mixer.jpg" width="1400" height="973" alt="Mixer mit Reglern für Click, Ansagen, Playback und die Stems Bass, Drums, Sonst und Vocals; Vocals ist stumm" loading="lazy"><figcaption>Mixer: Vocals stumm (M ist orange)</figcaption></figure>
+
+<h2>5. Das ScarletTones-Projekt öffnen</h2>
+<p>Das ScarletTones-Projekt ist <b>eine Datei</b>: <b>ScarletTones Tester.scpack</b> (ca. 290 MB, mit allen Aufnahmen). Den Link dazu bekommst du von uns.</p>
+<ol>
+  <li>Lade die Datei in die App <b>Dateien</b>, zum Beispiel nach „Auf meinem iPad“. Warte, bis sie ganz geladen ist. Ein Wolken-Symbol neben dem Namen heißt: noch nicht geladen. Per AirDrop geht es auch: auf dem iPad „Öffnen mit“ → StageCase Player.</li>
+  <li>Tippe im Player auf der Startseite auf <b>Datenaustausch</b> und dann rechts auf <b>Datei wählen …</b>. Wähl die Datei aus. Sie erscheint dann unter <b>Empfangen</b>.
+    <figure><img src="img/2-datenaustausch.jpg" width="1400" height="973" alt="Datenaustausch: unter Empfangen stehen das ScarletTones-Paket und das Demo, darunter Datei wählen" loading="lazy"></figure></li>
+  <li>Tippe beim ScarletTones-Paket auf <b>Öffnen</b>. Darunter erscheint eine Vorschau mit allen Songs. Scroll ganz nach unten und tippe auf <b>Übernehmen</b>.
+    <figure><img src="img/4-uebernehmen.jpg" width="1400" height="973" alt="Ende der Vorschau mit den Setlisten und dem Knopf Übernehmen" loading="lazy"></figure></li>
+  <li>Tippe oben auf <b>Arrangement</b>. Dort stehen jetzt die Setlisten von ScarletTones.</li>
+</ol>
+
+<h2>6. Rückmeldung</h2>
 <p>Schick Fehler und Ideen am einfachsten direkt aus TestFlight: Mach einen Screenshot, und TestFlight bietet an, ihn mit einer Notiz an uns zu senden. Stürzt die App ab, fragt TestFlight beim nächsten Start, ob du einen Bericht schicken willst – bitte ja.</p>
 <p>Hilfreich sind immer: was du gemacht hast, was passiert ist, was du erwartet hättest, und welches Gerät am iPad hing.</p>
 <div class="note">
-  <p><b>Bekannte Grenzen dieser Testversion</b></p>
+  <p><b>Gut zu wissen</b></p>
   <ul>
-    <li>Das Bühnen-Display (ESP32) verbindet sich nur über WLAN mit dem iPad, nicht per USB-Kabel.</li>
     <li>Videos sind im ScarletTones-Paket nicht enthalten.</li>
     <li>Ein Mac ist für die Wiedergabe nicht nötig. Neue Pakete erstellst du aber in StageCase auf dem Mac.</li>
   </ul>
