@@ -75,12 +75,9 @@ const N = [
   { id: 'cloud', t: { de: 'Datenaustausch', en: 'Data exchange' }, s: { de: 'Pakete über iCloud', en: 'Packs via iCloud' }, x: 0, y: .52, cat: 'data',
     p: { de: 'Songs, Setlisten, Akkorde, Texte und Presets wandern als Paket zwischen StageCase, Go und dem Player.',
          en: 'Songs, setlists, chords, lyrics and presets travel as a pack between StageCase, Go and the Player.' } },
-  { id: 'iface', t: { de: '4-Out-Interface', en: '4-out interface' }, s: { de: 'Click · Band · Playback', en: 'Click · band · playback' }, x: -.86, y: .8, cat: 'audio',
-    p: { de: 'Click und Ansagen gehen getrennt aufs Pult, das Band-Playback auf eigene Ausgänge.',
-         en: 'Click and cues go to the desk separately, the band playback to its own outputs.' } },
 ];
 const E = [['sc','live'],['live','push'],['sc','ctrl'],['live','ctrl'],['sc','pre'],['go','pre'],['pl','pre'],['sc','light'],['go','light'],
-  ['sc','mix'],['sc','tab'],['go','tab'],['sc','cloud',1],['go','cloud',1],['pl','cloud',1],['go','iface']];
+  ['sc','mix'],['sc','tab'],['go','tab'],['sc','cloud',1],['go','cloud',1],['pl','cloud',1]];
 const byId = Object.fromEntries(N.map(n => [n.id, n]));
 N.forEach((n, i) => { n.ph = i * 1.7; n.e = 0; if (n.cat !== 'core') n.col = CAT[n.cat].c; if (n.kids) n.kids.forEach((k, j) => Object.assign(k, { parent: n, cat: n.cat, col: n.col, i: j })); });
 
