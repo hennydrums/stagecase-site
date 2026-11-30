@@ -94,7 +94,7 @@
   .note { position: fixed; right: 12px; bottom: 12px; z-index: 20; background: #ffd60a; color: #2a2300; font: 700 12px -apple-system, Helvetica, Arial; padding: 6px 10px; border-radius: 8px; }
 
   /* StageCase-Universum oben auf der Seite (universe.js) */
-  #uni { position: relative; height: clamp(540px, 76vh, 780px); overflow: hidden; background: #05060b; }
+  #uni { position: relative; height: clamp(640px, 90vh, 920px); overflow: hidden; background: #05060b; }
   #uni canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
   #uni::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(rgba(11,11,13,0), var(--bg)); pointer-events: none; }
   .u-ui { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; gap: 12px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; pointer-events: none;
@@ -122,15 +122,19 @@
   #uni canvas { z-index: 1; }
   /* Text läuft wie ein Filmabspann schräg in die Tiefe, hinter den Sternen */
   .u-crawl { position: absolute; inset: 0; z-index: 0; overflow: hidden; perspective: 300px; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 55%); mask-image: linear-gradient(to bottom, transparent 4%, #000 55%); }
+    -webkit-mask-image: linear-gradient(to bottom, transparent 66%, #000 82%); mask-image: linear-gradient(to bottom, transparent 66%, #000 82%); }
   .u-crawl .in { position: absolute; left: 50%; top: 100%; width: min(760px, 88%); text-align: center; transform-origin: 50% 0;
-    animation: u-crawl 52s linear infinite; opacity: .36; }
+    animation: u-crawl 110s linear infinite; animation-delay: -5s; opacity: .5; }
   .u-crawl h1 { font: 800 clamp(26px, 3.8vw, 46px)/1.08 "Avenir Next", -apple-system, Helvetica, Arial; letter-spacing: -.02em; margin: 0 0 .7em; color: #f2f2f2; }
   .u-crawl .sub { font: 700 clamp(15px, 1.9vw, 22px)/1.45 "Avenir Next", -apple-system, Helvetica, Arial; color: #ffd98a; margin: 0; max-width: none; }
-  @keyframes u-crawl { from { transform: translateX(-50%) rotateX(36deg) translateY(2%); } to { transform: translateX(-50%) rotateX(36deg) translateY(-380%); } }
-  @media (prefers-reduced-motion: reduce) { .u-crawl .in { animation: none; transform: translateX(-50%) rotateX(36deg) translateY(-160%); } }
+  @keyframes u-crawl { from { transform: translateX(-50%) rotateX(34deg) translateY(0); } to { transform: translateX(-50%) rotateX(34deg) translateY(calc(-100% - 900px)); } }
+  .u-crawl ul { list-style: none; margin: 1.6em 0 0; padding: 0; font: 700 clamp(15px, 1.9vw, 22px)/1.5 "Avenir Next", -apple-system, Helvetica, Arial; color: #e9e9f0; }
+  .u-crawl li { margin: 0 0 .75em; }
+  .u-crawl li b { display: block; font-size: .78em; letter-spacing: .14em; text-transform: uppercase; color: #ffd98a; margin-top: 1.4em; }
+  .u-crawl .end { margin-top: 2.2em; font: 800 clamp(20px, 2.8vw, 32px)/1.2 "Avenir Next", -apple-system, Helvetica, Arial; color: #f2f2f2; }
+  @media (prefers-reduced-motion: reduce) { .u-crawl .in { animation: none; transform: translateX(-50%) rotateX(34deg) translateY(-18%); } }
   #uni + .wrap .ask { margin-top: 34px; }
-  @media (max-width: 700px) { #uni { height: 640px; } .u-card p { font-size: 13px; } }
+  @media (max-width: 700px) { #uni { height: 720px; } .u-card p { font-size: 13px; } }
 </style>
 <script>
   // fruehere Startseite liegt jetzt unter live/ -- alte Links wie stagecase.app/#preise dorthin
@@ -223,6 +227,27 @@
   <div class="u-crawl"><div class="in">
     <h1 data-en="The musical director for your band – &lt;em&gt;with or without a DAW.&lt;/em&gt;">Der Musical Director für deine Band – <em>mit oder ohne DAW.</em></h1>
     <p class="sub" data-en="Setlist, click, lead sheet, in-ear, lights and devices – everything follows the song. On the Mac and on every tablet in the room.">Setliste, Click, Lead Sheet, In-Ear, Licht und Geräte – alles folgt dem Song. Auf dem Mac und auf jedem Tablet im Raum.</p>
+    <ul>
+      <li><b data-en="For rehearsal room and live gig">Für Proberaum und Live-Gig</b></li>
+      <li data-en="Setlist, click and count-in – every song starts at the right tempo.">Setliste, Click und Einzähler – jeder Song startet im richtigen Tempo.</li>
+      <li data-en="Lead sheet with chords and lyrics on every tablet in the room.">Lead Sheet mit Akkorden und Texten auf jedem Tablet im Raum.</li>
+      <li data-en="Spoken cues in the in-ears, the show clock always in sight.">Ansagen aufs In-Ear, die Show-Uhr immer im Blick.</li>
+      <li><b data-en="With Ableton Live">Mit Ableton Live</b></li>
+      <li data-en="Arrangement, clips and songs straight from the Live set.">Arrangement, Clips und Songs direkt aus dem Live-Set.</li>
+      <li data-en="Up to eight loopers, run by foot.">Bis zu acht Looper, mit dem Fuß gesteuert.</li>
+      <li data-en="Mixer, audio interface and MIDI mapping in one place.">Mixer, Soundkarte und MIDI-Zuordnung an einem Ort.</li>
+      <li><b data-en="No DAW – StageCase Go">Ohne DAW – StageCase Go</b></li>
+      <li data-en="Songs with tempo and bars, setlists in minutes.">Songs mit Tempo und Takten, Setlisten in Minuten.</li>
+      <li data-en="One playback track per song, click sent separately to the desk.">Eine Playback-Spur je Song, Click getrennt aufs Pult.</li>
+      <li><b data-en="Everything follows the song">Alles folgt dem Song</b></li>
+      <li data-en="Every musician sets their own in-ear mix.">In-Ear-Mixe stellt jeder Musiker selbst ein.</li>
+      <li data-en="The lights change with song and section.">Das Licht wechselt mit Song und Songteil.</li>
+      <li data-en="Keyboards, drums and pads load their preset per song.">Keyboards, Drums und Pads laden ihr Preset je Song.</li>
+      <li data-en="Foot switches, pads and faders run the show.">Fußschalter, Pads und Fader steuern die Show.</li>
+      <li><b data-en="On the go – StageCase Player">Unterwegs – StageCase Player</b></li>
+      <li data-en="The show as a pack on the iPad: play, rehearse, edit chords – and send it back to StageCase.">Die Show als Paket aufs iPad: abspielen, üben, Akkorde ändern – und zurück an StageCase.</li>
+    </ul>
+    <p class="end" data-en="StageCase. The musical director for your band.">StageCase. Der Musical Director für deine Band.</p>
   </div></div>
   <canvas aria-hidden="true"></canvas>
   <div class="u-ui"><div class="u-card" aria-live="polite" hidden></div></div>

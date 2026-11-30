@@ -88,8 +88,8 @@ let W = 0, H = 0, DPR = 1, U = 1, port = false, stars = [], dust = [], T = 0;
 function pos(n) {
   if (n.parent) return kidPos(n);
   let x = n.x, y = n.y; if (port) [x, y] = [y * .92, x];
-  const sx = port ? W * .36 : Math.min(W * .40, H * .78), sy = port ? H * .31 : H * .33;
-  return [W / 2 + x * sx, H * (port ? .40 : .44) + y * sy];
+  const sx = port ? W * .36 : Math.min(W * .40, H * .9), sy = port ? H * .25 : H * .27;
+  return [W / 2 + x * sx, H * (port ? .35 : .37) + y * sy];
 }
 const ease = (v) => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 function kidPos(k) {
@@ -97,7 +97,7 @@ function kidPos(k) {
   const a0 = (RM ? 0 : T * .0005) + k.i * 6.2832 / n, cX = gx + Math.cos(a0) * 16 * U, cY = gy + Math.sin(a0) * 16 * U;
   const base = Math.atan2(gy - sy, gx - sx), spread = Math.min(3.7, .9 * (n - 1));
   const a = n === 1 ? base : base - spread / 2 + k.i * spread / (n - 1), R = (port ? 96 : 140) * U;
-  const ex = Math.max(60, Math.min(W - 60, gx + Math.cos(a) * R)), ey = Math.max(40, Math.min(H - 40, gy + Math.sin(a) * R)), e = ease(g.e);
+  const ex = Math.max(60, Math.min(W - 60, gx + Math.cos(a) * R)), ey = Math.max(40, Math.min(H * .7, gy + Math.sin(a) * R)), e = ease(g.e);
   return [cX + (ex - cX) * e, cY + (ey - cY) * e];
 }
 function resize() {
