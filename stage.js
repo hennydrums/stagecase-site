@@ -186,9 +186,9 @@ box.addEventListener('keydown', e => { if (e.key === 'Escape') choose(null); });
 const sig = []; let shoot = null;
 function spawn() {
   const og = cur();
-  if (og && Math.random() < .45) { sig.push({ a: og, b: og.kids[(Math.random() * og.kids.length) | 0], t: 0, v: .006 + Math.random() * .004 }); return; }
+  if (og && Math.random() < .45) { sig.push({ a: og, b: og.kids[(Math.random() * og.kids.length) | 0], t: 0, v: .012 + Math.random() * .008 }); return; }
   const e = E[(Math.random() * E.length) | 0], back = e[2] && Math.random() < .5;
-  sig.push({ a: byId[back ? e[1] : e[0]], b: byId[back ? e[0] : e[1]], t: 0, v: .0035 + Math.random() * .004 });
+  sig.push({ a: byId[back ? e[1] : e[0]], b: byId[back ? e[0] : e[1]], t: 0, v: .008 + Math.random() * .008 });
 }
 const linked = (n) => { const g = n.parent || n, s = new Set([g.id]); E.forEach(([a, b]) => { if (a === g.id) s.add(b); if (b === g.id) s.add(a); }); return s; };
 
@@ -253,14 +253,14 @@ function sideWall(x0, side, t) {   // hochauflösende Wand neben der Bühne, von
   const n = wShown, col = n ? n.col : side === 'l' ? '#34c759' : '#ff9f0a';
   let g = cx.createRadialGradient(x0 + w / 2, y0 + h * .85, 0, x0 + w / 2, y0 + h * .85, h * .9); g.addColorStop(0, rgba(col, .26)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
   g = cx.createRadialGradient(x0 + w * .2, y0, 0, x0 + w * .2, y0, h * .6); g.addColorStop(0, rgba(col, .12)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
-  cx.globalAlpha = wA; cx.textAlign = 'left'; const tx = x0 + pad, tw = w - pad * 2, ty = y0 + pad, th = h - pad * 2, k = w / 260;
+  cx.globalAlpha = wA; cx.textAlign = 'center'; const tx = x0 + w / 2, tw = w - pad * 2, ty = y0 + pad, th = h - pad * 2, k = w / 260;
   if (!n) {
     if (side === 'l') fitText(L(HEAD.l).map((t, i, a) => ({ t, size: 40 * k, weight: 800, col: '#f2f2f7', gap: i === a.length - 1 ? 0 : 0 })), tx, ty, tw, th);
     else fitText([...L(HEAD.r).map((t, i) => ({ t, size: 40 * k, weight: 800, col: '#34c759', gap: i === 1 ? 18 * k : 0 })), { t: L(HEAD.sub), size: 17 * k, weight: 600, col: '#c9c9d4' }], tx, ty, tw, th);
   } else if (side === 'l') {
     const kick = n.parent ? L(n.parent.t) : n.cat === 'core' ? L(n.s) : L(CAT[n.cat].n);
     let top = ty;
-    if (n.cat === 'core') { const R = w * .26; cx.fillStyle = '#0b0b0d'; cx.beginPath(); cx.arc(x0 + w / 2, ty + R, R * .86, 0, 6.2832); cx.fill(); logo(n, x0 + w / 2, ty + R, R, t); top = ty + R * 2 + 14 * k; cx.textAlign = 'left'; }
+    if (n.cat === 'core') { const R = w * .26; cx.fillStyle = '#0b0b0d'; cx.beginPath(); cx.arc(x0 + w / 2, ty + R, R * .86, 0, 6.2832); cx.fill(); logo(n, x0 + w / 2, ty + R, R, t); top = ty + R * 2 + 14 * k; cx.textAlign = 'center'; }
     fitText([{ t: kick.toUpperCase(), size: 14 * k, weight: 800, col: n.col, gap: 8 * k }, { t: L(n.t), size: 36 * k, weight: 800, col: '#f2f2f7', gap: 8 * k },
       ...(n.parent || n.cat === 'core' ? [] : [{ t: L(n.s), size: 17 * k, weight: 600, col: '#a5a5b4' }])], tx, top, tw, ty + th - top);
   } else {
@@ -359,9 +359,17 @@ function frame(t) {
   if (focus) for (const [a, b2] of E) { const A = byId[a], B = byId[b2]; if (!(on(A) && on(B))) continue; const [x1, y1] = pos(A), [x2, y2] = pos(B);
     cx.strokeStyle = rgba(A.cat === 'core' ? B.col : A.col, .45); cx.lineWidth = 1; cx.setLineDash([3, 5]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.setLineDash([]); }
   if (!RM && Math.random() < dt / 160) spawn();
-  for (let i = sig.length - 1; i >= 0; i--) { const q = sig[i]; q.t += q.v * dt / 16; if (q.t >= 1 || (q.b.parent && q.b.parent !== cur())) { sig.splice(i, 1); continue; }
-    const [x1, y1] = pos(q.a), [x2, y2] = pos(q.b), act = on(q.a) && on(q.b), x = x1 + (x2 - x1) * q.t, y = y1 + (y2 - y1) * q.t, c = q.a.cat === 'core' ? q.b.col : q.a.col;
-    const g = cx.createRadialGradient(x, y, 0, x, y, 8 * U); g.addColorStop(0, rgba(c, act ? (focus ? .9 : .45) : .1)); g.addColorStop(1, rgba(c, 0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 8 * U, 0, 6.2832); cx.fill(); }
+  for (let i = sig.length - 1; i >= 0; i--) { const q = sig[i]; q.t += q.v * dt / 16; if (q.t >= 1.5 || (q.b.parent && q.b.parent !== cur())) { sig.splice(i, 1); continue; }
+    // Laserstrahl: heller Kopf fliegt zum Ziel, Schweif zieht nach und verblasst; am Ziel kurzer Lichtblitz
+    const [x1, y1] = pos(q.a), [x2, y2] = pos(q.b), act = on(q.a) && on(q.b), c = q.a.cat === 'core' ? q.b.col : q.a.col, al = act ? (focus ? 1 : .7) : .12;
+    const hd = Math.min(1, q.t), tl = Math.max(0, q.t - .5), hx = x1 + (x2 - x1) * hd, hy = y1 + (y2 - y1) * hd, sx0 = x1 + (x2 - x1) * tl, sy0 = y1 + (y2 - y1) * tl, fade = q.t > 1 ? 1 - (q.t - 1) / .5 : 1;
+    cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+    const lg = cx.createLinearGradient(sx0, sy0, hx, hy); lg.addColorStop(0, rgba(c, 0)); lg.addColorStop(1, rgba(c, .55 * al * fade));
+    cx.strokeStyle = lg; cx.lineWidth = 5 * U; cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(hx, hy); cx.stroke();
+    const lc = cx.createLinearGradient(sx0, sy0, hx, hy); lc.addColorStop(0, 'rgba(255,255,255,0)'); lc.addColorStop(1, `rgba(255,255,255,${.9 * al * fade})`);
+    cx.strokeStyle = lc; cx.lineWidth = 1.3 * U; cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(hx, hy); cx.stroke();
+    if (q.t > .9 && q.t < 1.25) { const f = 1 - Math.abs(q.t - 1.02) / .25, rr2 = 16 * U, gl = cx.createRadialGradient(x2, y2, 0, x2, y2, rr2); gl.addColorStop(0, rgba(c, .8 * al * Math.max(0, f))); gl.addColorStop(1, rgba(c, 0)); cx.fillStyle = gl; cx.beginPath(); cx.arc(x2, y2, rr2, 0, 6.2832); cx.fill(); }
+    cx.globalCompositeOperation = 'source-over'; }
   for (const g of N) if (g.kids && g.e > .02) { const [gx, gy] = pos(g); cx.globalAlpha = on(g) ? 1 : .3;
     for (const k of g.kids) { const [x, y] = pos(k), R = 5 * U * (k === focus ? 1.4 : 1) * (.55 + .45 * g.e);
       cx.strokeStyle = rgba(g.col, .35 * g.e); cx.lineWidth = 1; cx.setLineDash(k.extra ? [2, 4] : []); cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(x, y); cx.stroke(); cx.setLineDash([]);
