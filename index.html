@@ -120,6 +120,7 @@
   .u-legend i { width: 8px; height: 8px; border-radius: 50%; }
   #uni button:focus-visible, .u-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
   #uni canvas { z-index: 1; }
+  #uni canvas.u-band { z-index: 0; opacity: .22; pointer-events: none; }
   /* Text läuft wie ein Filmabspann schräg in die Tiefe, hinter den Sternen */
   .u-crawl { position: absolute; inset: 0; z-index: 0; overflow: hidden; perspective: 300px; pointer-events: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent 66%, #000 82%); mask-image: linear-gradient(to bottom, transparent 66%, #000 82%); }
@@ -224,6 +225,7 @@
 </div></header>
 
 <section id="uni" aria-label="StageCase-Universum: StageCase, StageCase Go, StageCase Player und alles, was daran angeschlossen ist">
+  <canvas class="u-band" aria-hidden="true"></canvas>
   <div class="u-crawl"><div class="in">
     <h1 data-en="The musical director for your band – &lt;em&gt;with or without a DAW.&lt;/em&gt;">Der Musical Director für deine Band – <em>mit oder ohne DAW.</em></h1>
     <p class="sub" data-en="Setlist, click, lead sheet, in-ear, lights and devices – everything follows the song. On the Mac and on every tablet in the room.">Setliste, Click, Lead Sheet, In-Ear, Licht und Geräte – alles folgt dem Song. Auf dem Mac und auf jedem Tablet im Raum.</p>
@@ -252,7 +254,7 @@
     </ul>
     <p class="end" data-en="StageCase. The musical director for your band.">StageCase. Der Musical Director für deine Band.</p>
   </div></div>
-  <canvas aria-hidden="true"></canvas>
+  <canvas class="u-sky" aria-hidden="true"></canvas>
   <div class="u-ui"><div class="u-card" aria-live="polite" hidden></div></div>
 </section>
 

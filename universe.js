@@ -3,7 +3,7 @@
 // Sprache folgt <html lang> (die Seite schaltet DE/EN um). Läuft nur, solange der Abschnitt sichtbar ist.
 (() => {
 const box = document.getElementById('uni'); if (!box) return;
-const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), card = box.querySelector('.u-card');
+const cv = box.querySelector('canvas.u-sky'), cx = cv.getContext('2d'), bv = box.querySelector('canvas.u-band'), bx = bv.getContext('2d'), card = box.querySelector('.u-card');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FD = '"Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
 const de = () => (document.documentElement.lang || 'de').startsWith('de');
@@ -44,7 +44,7 @@ const N = [
       { t: 'AKAI LPD8', s: { de: 'Pad = Looper', en: 'Pad = looper' }, p: { de: 'Jedes Pad steuert einen Looper, die Beleuchtung zeigt, ob er aufnimmt, spielt oder wartet.', en: 'Each pad runs one looper; the lights show whether it is recording, playing or waiting.' } },
       { t: 'Roland SPD-SX', s: { de: 'Looper per Pad', en: 'Loopers by pad' }, p: { de: 'Die Pads starten und stoppen Looper – mit den Sticks, ohne den Groove zu verlassen.', en: 'The pads start and stop loopers – with your sticks, without leaving the groove.' } },
       { t: 'Korg nanoKONTROL2', s: { de: 'Fader & Tasten', en: 'Faders & buttons' }, p: { de: 'Fader, Regler und Tasten für Looper und Pegel – kompakt auf dem Tisch oder am Ständer.', en: 'Faders, knobs and buttons for loopers and levels – compact on the desk or a stand.' } },
-      { t: { de: 'Weitere Controller', en: 'More controllers' }, s: { de: 'per MIDI', en: 'via MIDI' }, extra: true, p: { de: 'Jeder MIDI-Controller mit Noten oder CCs lässt sich zuordnen.', en: 'Any MIDI controller sending notes or CCs can be mapped.' } },
+      { t: { de: 'Weitere Controller', en: 'More controllers' }, s: { de: 'per MIDI', en: 'via MIDI' }, extra: true, p: { de: 'Auch andere MIDI-Controller mit Noten oder CCs lassen sich anbinden.', en: 'Other MIDI controllers sending notes or CCs can be connected too.' } },
     ] },
   { id: 'pre', t: { de: 'Presets je Song', en: 'Presets per song' }, s: { de: 'Keyboard · Drums · Pads', en: 'Keys · drums · pads' }, x: -.86, y: .1, cat: 'pre',
     p: { de: 'Geräte, die bei jedem Song oder jeder Szene ihr Preset laden – aus StageCase, Go oder dem Player.',
@@ -101,6 +101,7 @@ function kidPos(k) {
 function resize() {
   const r = box.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; port = H > W * 1.15;
   cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  bv.width = W * DPR; bv.height = H * DPR; bx.setTransform(DPR, 0, 0, DPR, 0, 0);
   U = Math.max(.62, Math.min(1.2, Math.min(W, H) / 780));
   stars = Array.from({ length: Math.round(W * H / 2600) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() ** 2.2, tw: Math.random() * 6.28, sp: .6 + Math.random() * 2.2 }));
   dust = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.28, d: .25 + Math.random() * .9, s: (.02 + Math.random() * .05) * (Math.random() < .5 ? -1 : 1), z: Math.random() }));
@@ -124,11 +125,11 @@ function logo(n, x, y, R, t) {
 }
 
 // ---------------- Auswahl, Karte, Legende
-let sel = null, hov = null, open = null, hovG = null;
+let sel = null, hov = null, open = null, hovG = null, peek = null, peekT = 0;
 const cur = () => open || hovG;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
-  const n = sel; card.hidden = !n; if (!n) { card.innerHTML = ''; return; }
+  const n = sel || peek; card.hidden = !n; if (!n) { card.innerHTML = ''; return; }
   card.style.borderColor = rgba(n.col, .45);
   if (n.parent) { card.innerHTML = `<div class="k"><button type="button" class="u-back">‹ ${esc(L(n.parent.t))}</button>${esc(L(n.s))}</div><h3>${esc(L(n.t))}</h3><p>${esc(L(n.p))}</p>`;
     card.querySelector('.u-back').onclick = () => { sel = n.parent; render(); }; return; }
@@ -161,8 +162,13 @@ cv.addEventListener('pointermove', e => {
   const [mx, my] = at(e); hov = hit(mx, my); cv.style.cursor = hov ? 'pointer' : 'default';
   if (hov && hov.kids) hovG = hov; else if (hov && hov.parent) hovG = hov.parent;
   else if (hovG) { const [gx, gy] = pos(hovG); if (Math.hypot(mx - gx, my - gy) > 180 * U) hovG = null; }
+  if (e.pointerType === 'mouse') setPeek(hov && hov.cat === 'core' ? hov : null);
 });
-cv.addEventListener('pointerleave', () => { hov = null; hovG = null; });
+// Produktsterne zeigen ihre Karte schon beim Drüberfahren; kurz stehen lassen, damit man in die Karte (Link) fahren kann.
+function setPeek(n) { clearTimeout(peekT); if (n) { if (peek !== n) { peek = n; if (!sel) render(); } } else if (peek) peekT = setTimeout(() => { peek = null; if (!sel) render(); }, 700); }
+cv.addEventListener('pointerleave', () => { hov = null; hovG = null; setPeek(null); });
+card.addEventListener('pointerenter', () => clearTimeout(peekT));
+card.addEventListener('pointerleave', () => setPeek(null));
 cv.addEventListener('click', e => choose(hit(...at(e))));
 box.addEventListener('keydown', e => { if (e.key === 'Escape') choose(null); });
 
@@ -176,13 +182,70 @@ function spawn() {
 }
 const linked = (n) => { const g = n.parent || n, s = new Set([g.id]); E.forEach(([a, b]) => { if (a === g.id) s.add(b); if (b === g.id) s.add(a); }); return s; };
 
+// ---------------- Band im Hintergrund (schwache Silhouetten vor Bühnenlicht, eigenes Canvas unter dem Abspann)
+const SIL = '#04050a';
+function seg(pts, lw) { bx.lineWidth = lw; bx.beginPath(); bx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) bx.lineTo(pts[i][0], pts[i][1]); bx.stroke(); }
+function body(bob, legs = true, sit = false) {   // Beine, Rumpf, Kopf; Füße bei y=0, Einheiten ~ 170 hoch
+  const hy = sit ? -52 : -80, ny = (sit ? -108 : -140) + bob;
+  if (legs && !sit) { seg([[-3, hy], [-9, -40], [-15, 0]], 13); seg([[3, hy], [10, -40], [16, 0]], 13); }
+  if (sit) { seg([[-3, hy], [-22, hy + 4], [-24, 0]], 12); seg([[3, hy], [22, hy + 4], [24, 0]], 12); }
+  seg([[0, hy], [0, ny + 4]], 23); bx.beginPath(); bx.arc(bob * .4, ny - 14, 12, 0, 6.2832); bx.fill();
+  return ny;
+}
+function guitar(nx, ny, bl, rx, ry) { bx.save(); bx.translate(4, -86); bx.rotate(-.42); bx.beginPath(); bx.ellipse(0, 0, rx, ry, 0, 0, 6.2832); bx.fill(); bx.restore(); seg([[4, -86], [nx, ny]], 5); }
+function player(kind, b) {
+  const s1 = Math.sin(b * Math.PI), bob = (RM ? 0 : Math.abs(s1)) * 3, hit = (ph) => RM ? .5 : Math.max(0, Math.sin((b + ph) * Math.PI));
+  if (kind === 'gtr' || kind === 'bass') {
+    const bass = kind === 'bass', ny = body(bob), nx2 = bass ? -78 : -58, ny2 = bass ? -128 : -118;
+    guitar(nx2, ny2, bass, bass ? 23 : 20, bass ? 16 : 15);
+    seg([[-8, ny + 4], [-30, ny + 30], [nx2 * .72, ny2 * .96]], 10);
+    seg([[8, ny + 4], [24, ny + 32], [10, -92 + (RM ? 0 : Math.sin(b * Math.PI * (bass ? 1 : 2)) * 7)]], 10);
+  } else if (kind === 'voc') {
+    seg([[22, 0], [22, -128], [14, -146]], 4); seg([[10, 0], [34, 0]], 4);
+    const ny = body(bob); seg([[6, ny + 4], [14, ny + 20], [14, -146]], 10);
+    const up = RM ? 0 : (Math.sin(b * Math.PI / 8) + 1) / 2; seg([[-6, ny + 4], [-26, ny + 22 - up * 34], [-34, ny + 10 - up * 56]], 10);
+  } else if (kind === 'keys') {
+    seg([[-34, 0], [30, -86]], 4); seg([[34, 0], [-30, -86]], 4);
+    const ny = body(bob * .6); bx.fillRect(-46, -94, 92, 9);
+    seg([[-8, ny + 4], [-22, ny + 30], [-20 + hit(.3) * 4, -96]], 10); seg([[8, ny + 4], [24, ny + 30], [18 - hit(.8) * 4, -96]], 10);
+  } else if (kind === 'drums') {
+    bx.fillRect(-80, -2, 160, 14);                          // Podest
+    const ny = body(bob, false, true), L1 = hit(0), R1 = hit(.5);
+    seg([[-9, ny + 4], [-30, ny + 26], [-34, -74 - L1 * 18], [-54, -96 - L1 * 30]], 9);
+    seg([[9, ny + 4], [30, ny + 26], [34, -72 - R1 * 18], [54, -94 - R1 * 30]], 9);
+    seg([[-52, 0], [-52, -78]], 3); bx.fillRect(-66, -81, 28, 3);                       // Hi-Hat
+    seg([[60, 0], [60, -110]], 3); bx.save(); bx.translate(60, -112); bx.rotate(-.18 + (RM ? 0 : R1 * .08)); bx.fillRect(-26, -2, 52, 3); bx.restore();
+    seg([[-66, 0], [-66, -118]], 3); bx.save(); bx.translate(-66, -120); bx.rotate(.2); bx.fillRect(-24, -2, 48, 3); bx.restore();
+    bx.beginPath(); bx.arc(0, -28, 28, 0, 6.2832); bx.fill();                          // Bassdrum
+    bx.beginPath(); bx.ellipse(-16, -62, 14, 6, 0, 0, 6.2832); bx.ellipse(16, -62, 14, 6, 0, 0, 6.2832); bx.fill();
+    bx.fillRect(34, -48, 24, 48);                                                       // Standtom
+  }
+}
+const BAND = [['keys', .13, 1], ['gtr', .31, 1], ['drums', .5, .82], ['voc', .62, 1.04], ['bass', .82, 1]];
+const BEAM = ['#34c759', '#0a84ff', '#bf5af2', '#ff9f0a', '#34c759'];
+function band(t) {
+  bx.clearRect(0, 0, W, H);
+  const span = Math.min(W * .92, 1100), x0 = (W - span) / 2, s = Math.min(H * .25 / 170, span / 5 / 105), base = H - 26, top = base - 300 * s, b = t / 500;
+  bx.globalCompositeOperation = 'lighter';
+  BAND.forEach(([, fx], i) => {                                         // Lichtkegel vom Rigg
+    const x = x0 + fx * span, sw = RM ? 0 : Math.sin(t * .0004 + i * 1.9) * 60 * s, c = BEAM[i], g = bx.createLinearGradient(0, top, 0, base);
+    g.addColorStop(0, rgba(c, .5)); g.addColorStop(1, rgba(c, .06));
+    bx.fillStyle = g; bx.beginPath(); bx.moveTo(x - 6 * s, top); bx.lineTo(x + 6 * s, top); bx.lineTo(x + sw + 70 * s, base); bx.lineTo(x + sw - 70 * s, base); bx.closePath(); bx.fill();
+    const h = bx.createRadialGradient(x, base - 60 * s, 0, x, base - 60 * s, 120 * s); h.addColorStop(0, rgba(c, .45)); h.addColorStop(1, rgba(c, 0));
+    bx.fillStyle = h; bx.fillRect(x - 120 * s, base - 180 * s, 240 * s, 240 * s);
+  });
+  bx.globalCompositeOperation = 'source-over'; bx.fillStyle = bx.strokeStyle = SIL; bx.lineCap = bx.lineJoin = 'round';
+  for (const [kind, fx, sc] of BAND) { bx.save(); bx.translate(x0 + fx * span, base - (kind === 'drums' ? 14 * s : 0)); bx.scale(s * sc, s * sc); player(kind, b); bx.restore(); }
+  bx.fillRect(0, base, W, H - base);
+}
+
 // ---------------- Zeichnen
 let last = 0, vis = true, raf = 0;
 function txt(s, x, y, font, col) { cx.font = font; cx.fillStyle = col; cx.fillText(s, x, y); }
 function frame(t) {
   raf = 0; const dt = Math.min(50, t - last || 16); last = t; T = t;
   for (const n of N) if (n.kids) { const tg = cur() === n ? 1 : 0; n.e += (tg - n.e) * Math.min(1, dt / (RM ? 16 : 140)); if (Math.abs(tg - n.e) < .002) n.e = tg; }
-  cx.clearRect(0, 0, W, H);
+  cx.clearRect(0, 0, W, H); band(t);
   for (const id of ['sc', 'go', 'pl']) { const n = byId[id], [x, y] = pos(n), R = Math.max(W, H) * (id === 'sc' ? .38 : .26);
     const g = cx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, rgba(n.col, .13)); g.addColorStop(.5, rgba(n.col, .035)); g.addColorStop(1, rgba(n.col, 0));
     cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
