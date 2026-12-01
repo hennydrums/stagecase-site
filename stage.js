@@ -1,4 +1,4 @@
-// ENTWURF StageCase-Bühne: Produkte auf der Videowand, Optionen als Lichter im Rigg oder dort, wo sie auf der Bühne genutzt werden.
+// StageCase-Bühne (Startseite): Produkte auf der Videowand, Optionen als Lichter im Rigg oder dort, wo sie auf der Bühne genutzt werden.
 // Gleiche Daten wie universe.js (Sternenhimmel). Zeichnet in <section id="uni">.
 (() => {
 const box = document.getElementById('uni'); if (!box) return;
