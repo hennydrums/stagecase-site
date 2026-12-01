@@ -137,7 +137,8 @@ let sel = null, hov = null, open = null, hovG = null, peek = null, peekT = 0;
 const cur = () => open || hovG;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
-  const n = sel; card.hidden = !n;   // Karte nur noch nach Klick; beim Drüberfahren zeigen die Seitenwände die Infos
+  card.hidden = true; return;   // keine Karte mehr: Infos stehen auf den Seitenwänden (Drüberfahren) bzw. 5 s fest nach Klick
+  const n = sel;
   if (n) { const [px, py] = pos(n), u = card.parentElement.style, low = py < H * .45;   // Karte in die gegenüberliegende Ecke
     u.justifyContent = px < W / 2 ? 'flex-end' : 'flex-start'; u.top = low ? 'auto' : '0'; u.bottom = low ? '0' : 'auto'; u.alignItems = low ? 'flex-end' : 'flex-start'; } if (!n) { card.innerHTML = ''; return; }
   card.style.borderColor = rgba(n.col, .45);
@@ -150,12 +151,13 @@ function render() {
   card.innerHTML = h;
   card.querySelectorAll('.u-kids button').forEach(b => b.onclick = () => { open = n; sel = n.kids[+b.dataset.i]; render(); });
 }
-function choose(n, fresh) {
-  if (!n) { sel = null; open = null; }
-  else if (n.parent) sel = n;
-  else if (n.kids) { if (!fresh && open === n && sel === n) { open = null; sel = null; } else { open = n; sel = n; } }
-  else { sel = n === sel ? null : n; open = null; }
-  render();
+let pinT = 0, flick = -1e9;
+function choose(n) {   // Klick hält die Info 5 Sekunden auf den Seitenwänden fest; zweiter Klick auf ein Produkt öffnet seine Seite
+  clearTimeout(pinT);
+  if (n && n === sel && n.href) { location.href = n.href; return; }
+  if (!n) { sel = null; open = null; return; }
+  sel = n; open = n.parent || (n.kids ? n : null); flick = T;
+  pinT = setTimeout(() => { if (sel === n) { sel = null; open = null; } }, 5000);
 }
 render();
 new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -186,9 +188,9 @@ box.addEventListener('keydown', e => { if (e.key === 'Escape') choose(null); });
 const sig = []; let shoot = null;
 function spawn() {
   const og = cur();
-  if (og && Math.random() < .45) { sig.push({ a: og, b: og.kids[(Math.random() * og.kids.length) | 0], t: 0, v: .012 + Math.random() * .008 }); return; }
+  if (og && Math.random() < .45) { sig.push({ a: og, b: og.kids[(Math.random() * og.kids.length) | 0], t: 0, v: .006 + Math.random() * .004 }); return; }
   const e = E[(Math.random() * E.length) | 0], back = e[2] && Math.random() < .5;
-  sig.push({ a: byId[back ? e[1] : e[0]], b: byId[back ? e[0] : e[1]], t: 0, v: .008 + Math.random() * .008 });
+  sig.push({ a: byId[back ? e[1] : e[0]], b: byId[back ? e[0] : e[1]], t: 0, v: .0035 + Math.random() * .004 });
 }
 const linked = (n) => { const g = n.parent || n, s = new Set([g.id]); E.forEach(([a, b]) => { if (a === g.id) s.add(b); if (b === g.id) s.add(a); }); return s; };
 
@@ -253,7 +255,8 @@ function sideWall(x0, side, t) {   // hochauflösende Wand neben der Bühne, von
   const n = wShown, col = n ? n.col : side === 'l' ? '#34c759' : '#ff9f0a';
   let g = cx.createRadialGradient(x0 + w / 2, y0 + h * .85, 0, x0 + w / 2, y0 + h * .85, h * .9); g.addColorStop(0, rgba(col, .26)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
   g = cx.createRadialGradient(x0 + w * .2, y0, 0, x0 + w * .2, y0, h * .6); g.addColorStop(0, rgba(col, .12)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
-  cx.globalAlpha = wA; cx.textAlign = 'center'; const tx = x0 + w / 2, tw = w - pad * 2, ty = y0 + pad, th = h - pad * 2, k = w / 260;
+  const fl = T - flick < 520 && !RM;   // kurzes Flimmern, wenn ein Klick etwas auf der Wand festhält
+  cx.globalAlpha = wA * (fl && Math.random() < .35 ? .25 : 1); cx.textAlign = 'center'; const tx = x0 + w / 2, tw = w - pad * 2, ty = y0 + pad, th = h - pad * 2, k = w / 260;
   if (!n) {
     if (side === 'l') fitText(L(HEAD.l).map((t, i, a) => ({ t, size: 40 * k, weight: 800, col: '#f2f2f7', gap: i === a.length - 1 ? 0 : 0 })), tx, ty, tw, th);
     else fitText([...L(HEAD.r).map((t, i) => ({ t, size: 40 * k, weight: 800, col: '#34c759', gap: i === 1 ? 18 * k : 0 })), { t: L(HEAD.sub), size: 17 * k, weight: 600, col: '#c9c9d4' }], tx, ty, tw, th);
@@ -266,14 +269,18 @@ function sideWall(x0, side, t) {   // hochauflösende Wand neben der Bühne, von
   } else {
     const parts = [{ t: L(n.p), size: 19 * k, weight: 600, col: '#e9e9f0', gap: 16 * k }];
     if (n.kids) n.kids.forEach(c => parts.push({ t: '● ' + L(c.t), size: 15 * k, weight: 700, col: n.col, gap: 4 * k }));
-    if (n.href) parts.push({ t: (de() ? 'Klicken: mehr zu ' : 'Click: more on ') + L(n.t) + ' →', size: 14 * k, weight: 700, col: '#8a8a99' });
+    if (n.href) parts.push({ t: (sel === n ? (de() ? 'Nochmal klicken: zu ' : 'Click again: go to ') : (de() ? 'Klicken: mehr zu ' : 'Click: more on ')) + L(n.t) + ' →', size: 14 * k, weight: 700, col: '#8a8a99' });
     fitText(parts, tx, ty, tw, th);
   }
-  cx.globalAlpha = 1; g = cx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, 'rgba(255,255,255,.035)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
+  cx.globalAlpha = 1;
+  if (sel && wShown === sel) { const f = Math.max(0, 1 - (T - flick) / 5000); cx.fillStyle = rgba(sel.col, .85); cx.fillRect(x0 + pad, y0 + h - pad * .6, (w - 2 * pad) * f, 3); }   // Restzeit
+  if (fl) { const ph = (T - flick) / 520; if (Math.random() < .5) { cx.fillStyle = `rgba(255,255,255,${.1 * (1 - ph)})`; cx.fillRect(x0, y0, w, h); }
+    for (let i = 0; i < 7; i++) { cx.fillStyle = `rgba(255,255,255,${.22 * (1 - ph) * Math.random()})`; cx.fillRect(x0, y0 + Math.random() * h, w, 1 + Math.random() * 3); } }
+  g = cx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, 'rgba(255,255,255,.035)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
   cx.restore();
 }
 function sideWalls(t, dt) {
-  const want = sel || peek;
+  const want = sel || peek, pinned = sel && wShown === sel;
   if (wShown !== want) { wA -= dt / (RM ? 16 : 120); if (wA <= 0) { wShown = want; wA = 0; } } else wA = Math.min(1, wA + dt / (RM ? 16 : 160));
   sideWall(ox - wg - ww, 'l', t); sideWall(ox + sw + wg, 'r', t);
 }
@@ -359,17 +366,9 @@ function frame(t) {
   if (focus) for (const [a, b2] of E) { const A = byId[a], B = byId[b2]; if (!(on(A) && on(B))) continue; const [x1, y1] = pos(A), [x2, y2] = pos(B);
     cx.strokeStyle = rgba(A.cat === 'core' ? B.col : A.col, .45); cx.lineWidth = 1; cx.setLineDash([3, 5]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.setLineDash([]); }
   if (!RM && Math.random() < dt / 160) spawn();
-  for (let i = sig.length - 1; i >= 0; i--) { const q = sig[i]; q.t += q.v * dt / 16; if (q.t >= 1.5 || (q.b.parent && q.b.parent !== cur())) { sig.splice(i, 1); continue; }
-    // Laserstrahl: heller Kopf fliegt zum Ziel, Schweif zieht nach und verblasst; am Ziel kurzer Lichtblitz
-    const [x1, y1] = pos(q.a), [x2, y2] = pos(q.b), act = on(q.a) && on(q.b), c = q.a.cat === 'core' ? q.b.col : q.a.col, al = act ? (focus ? 1 : .7) : .12;
-    const hd = Math.min(1, q.t), tl = Math.max(0, q.t - .5), hx = x1 + (x2 - x1) * hd, hy = y1 + (y2 - y1) * hd, sx0 = x1 + (x2 - x1) * tl, sy0 = y1 + (y2 - y1) * tl, fade = q.t > 1 ? 1 - (q.t - 1) / .5 : 1;
-    cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
-    const lg = cx.createLinearGradient(sx0, sy0, hx, hy); lg.addColorStop(0, rgba(c, 0)); lg.addColorStop(1, rgba(c, .55 * al * fade));
-    cx.strokeStyle = lg; cx.lineWidth = 5 * U; cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(hx, hy); cx.stroke();
-    const lc = cx.createLinearGradient(sx0, sy0, hx, hy); lc.addColorStop(0, 'rgba(255,255,255,0)'); lc.addColorStop(1, `rgba(255,255,255,${.9 * al * fade})`);
-    cx.strokeStyle = lc; cx.lineWidth = 1.3 * U; cx.beginPath(); cx.moveTo(sx0, sy0); cx.lineTo(hx, hy); cx.stroke();
-    if (q.t > .9 && q.t < 1.25) { const f = 1 - Math.abs(q.t - 1.02) / .25, rr2 = 16 * U, gl = cx.createRadialGradient(x2, y2, 0, x2, y2, rr2); gl.addColorStop(0, rgba(c, .8 * al * Math.max(0, f))); gl.addColorStop(1, rgba(c, 0)); cx.fillStyle = gl; cx.beginPath(); cx.arc(x2, y2, rr2, 0, 6.2832); cx.fill(); }
-    cx.globalCompositeOperation = 'source-over'; }
+  for (let i = sig.length - 1; i >= 0; i--) { const q = sig[i]; q.t += q.v * dt / 16; if (q.t >= 1 || (q.b.parent && q.b.parent !== cur())) { sig.splice(i, 1); continue; }
+    const [x1, y1] = pos(q.a), [x2, y2] = pos(q.b), act = on(q.a) && on(q.b), x = x1 + (x2 - x1) * q.t, y = y1 + (y2 - y1) * q.t, c = q.a.cat === 'core' ? q.b.col : q.a.col;
+    const g = cx.createRadialGradient(x, y, 0, x, y, 8 * U); g.addColorStop(0, rgba(c, act ? (focus ? .9 : .45) : .1)); g.addColorStop(1, rgba(c, 0)); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 8 * U, 0, 6.2832); cx.fill(); }
   for (const g of N) if (g.kids && g.e > .02) { const [gx, gy] = pos(g); cx.globalAlpha = on(g) ? 1 : .3;
     for (const k of g.kids) { const [x, y] = pos(k), R = 5 * U * (k === focus ? 1.4 : 1) * (.55 + .45 * g.e);
       cx.strokeStyle = rgba(g.col, .35 * g.e); cx.lineWidth = 1; cx.setLineDash(k.extra ? [2, 4] : []); cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(x, y); cx.stroke(); cx.setLineDash([]);
