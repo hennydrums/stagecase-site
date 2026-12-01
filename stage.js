@@ -82,7 +82,7 @@ const byId = Object.fromEntries(N.map(n => [n.id, n]));
 N.forEach((n, i) => { n.ph = i * 1.7; n.e = 0; if (n.cat !== 'core') n.col = CAT[n.cat].c; if (n.kids) n.kids.forEach((k, j) => Object.assign(k, { parent: n, cat: n.cat, col: n.col, i: j })); });
 
 // ---------------- Bühne: Geometrie
-let W = 0, H = 0, DPR = 1, U = 1, T = 0, sw = 0, sh = 0, ox = 0, oy = 0, base = 0, s = 1, haze = [], crowd = [], grid = null;
+let W = 0, H = 0, DPR = 1, U = 1, T = 0, sw = 0, sh = 0, ox = 0, oy = 0, ww = 0, wg = 0, base = 0, s = 1, haze = [], crowd = [], grid = null;
 const STAGE = { sc: [.5, .305], go: [.355, .335], pl: [.645, .335], light: [.62, .065], cloud: [.7, .17], ctrl: [.385, .885], mix: [.945, .69] };
 const CORE_R = { sc: .09, go: .062, pl: .062 };
 const DIR = { light: Math.PI / 2, ctrl: -Math.PI / 2 - .35, pre: -2.2, mix: -2.45 };
@@ -92,13 +92,14 @@ const X = (f) => ox + f * sw, Y = (f) => oy + f * sh;
 function resize() {
   const r = box.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
   cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  sw = Math.min(W, H * 1.55); sh = sw / 1.55; ox = (W - sw) / 2; oy = Math.max(10, (H - sh) * .4); base = Y(.86); s = sh * .4 / 170;
+  ww = Math.max(150, Math.min(360, W * .19)); wg = Math.max(12, W * .015);   // Seitenwände neben der Bühne
+  sw = Math.min(W - 2 * (ww + wg) - 2 * wg, H * 1.55); sh = sw / 1.55; ox = (W - sw) / 2; oy = Math.max(10, (H - sh) * .4); base = Y(.86); s = sh * .4 / 170;
   U = Math.max(.62, Math.min(1.2, sw / 1000));
   for (const n of N) { if (STAGE[n.id]) n.xy = [X(STAGE[n.id][0]), Y(STAGE[n.id][1])]; }
   byId.pre.xy = [X(BX.keys), base - 96 * s]; byId.tab.xy = [X(.735), base - 118 * s];
   byId.live.xy = [X(.425), base - 124 * s];   // Mac beim Drummer
   haze = Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Y(.1) + Math.random() * (base - Y(.1)), r: (40 + Math.random() * 120) * U, v: (Math.random() - .5) * .01, a: Math.random() }));
-  crowd = []; for (let x = -10; x < W + 20; x += (20 + Math.random() * 14) * U) crowd.push({ x, y: Math.min(H - 8 * U, base + 46 * U) + Math.random() * 12 * U, r: (8 + Math.random() * 3) * U, ph: Math.random() * 6.28, arm: Math.random() < .22 ? (Math.random() < .5 ? -1 : 1) : 0 });
+  crowd = []; for (let x = ox - wg; x < ox + sw + wg; x += (20 + Math.random() * 14) * U) crowd.push({ x, y: Math.min(H - 8 * U, base + 46 * U) + Math.random() * 12 * U, r: (8 + Math.random() * 3) * U, ph: Math.random() * 6.28, arm: Math.random() < .22 ? (Math.random() < .5 ? -1 : 1) : 0 });
   const g = document.createElement('canvas'), k = Math.max(4, Math.round(5 * U)); g.width = g.height = k; const gx = g.getContext('2d');
   gx.fillStyle = 'rgba(0,0,0,.55)'; gx.fillRect(0, k - 1, k, 1); gx.fillRect(k - 1, 0, 1, k); grid = cx.createPattern(g, 'repeat');
 }
@@ -107,7 +108,8 @@ const ease = (v) => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 function pos(n) { if (n.parent) return kidPos(n); if (!n.kids || !n.e) return n.xy; const [cxk, cyk] = ring(n), e = ease(n.e); return [n.xy[0] + (cxk - n.xy[0]) * e, n.xy[1] + (cyk - n.xy[1]) * e]; }
 function ring(g) {   // Kreis für die Unter-Lichter; rückt vom Rand weg, damit Lichter und Beschriftungen frei stehen
   const n = g.kids.length, R = (n > 4 ? 100 : n > 3 ? 88 : 78) * U, mx = R + 125 * U, [gx, gy] = g.xy;
-  return [Math.max(mx, Math.min(W - mx, gx)), Math.max(R + 42 * U, Math.min(H - R - 72 * U, gy)), R];
+  const lo = ox + mx, hi = ox + sw - mx;   // innerhalb der Bühne, nicht über die Seitenwände
+  return [lo > hi ? ox + sw / 2 : Math.max(lo, Math.min(hi, gx)), Math.max(R + 42 * U, Math.min(H - R - 72 * U, gy)), R];
 }
 function kidPos(k) {   // gleichmäßig im Kreis um das (mitwandernde) Gruppenlicht
   const g = k.parent, n = g.kids.length, [cxk, cyk, R] = ring(g), [gx, gy] = g.xy, e = ease(g.e);
@@ -238,37 +240,42 @@ const HEAD = {
 let wShown = null, wA = 1;
 function wrap(str, maxW) { const out = []; let line = ''; for (const w of String(str).split(' ')) { const t = line ? line + ' ' + w : w; if (line && cx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
 function fitText(parts, x, y, w, h) {   // parts: [{t, size, weight, col, gap}] – verkleinert, bis alles in die Wand passt
-  for (let k = 1; k > .45; k -= .06) { let lines = [], tot = 0;
-    for (const p of parts) { cx.font = `${p.weight} ${Math.round(p.size * k)}px ${FD}`; const ls = wrap(p.t, w); lines.push([p, ls, k]); tot += ls.length * p.size * k * 1.22 + (p.gap || 0) * k; }
-    if (tot <= h || k <= .5) { let yy = y + Math.max(0, (h - tot) / 2);
+  for (let k = 1; k > .3; k -= .05) { let lines = [], tot = 0;
+    for (const p of parts) { cx.font = `${p.weight} ${Math.round(p.size * k)}px ${FD}`; const ls = wrap(p.t, w); lines.push([p, ls, k]); tot += ls.length * p.size * k * 1.22 + (p.gap || 0) * k; if (ls.some(l => cx.measureText(l).width > w)) tot = 1e9; }
+    if (tot <= h || k <= .35) { let yy = y + Math.max(0, (h - tot) / 2);
       for (const [p, ls, kk] of lines) { const fs = p.size * kk; for (const l of ls) { yy += fs * 1.22; txt(l, x, yy - fs * .25, `${p.weight} ${Math.round(fs)}px ${FD}`, p.col); } yy += (p.gap || 0) * kk; }
       return; } }
 }
-function sideWall(x0, side, t) {
-  const y0 = Y(.15), w = sw * .205, h = Y(.49) - y0, pad = 12 * U;
-  cx.fillStyle = '#0d0e16'; cx.fillRect(x0 - 5 * U, y0 - 5 * U, w + 10 * U, h + 10 * U);
-  cx.save(); cx.beginPath(); cx.rect(x0, y0, w, h); cx.clip(); cx.fillStyle = '#05060c'; cx.fillRect(x0, y0, w, h);
-  const n = wShown, col = n ? n.col : side === 'l' ? '#34c759' : '#ff9f0a', g = cx.createRadialGradient(x0 + w / 2, y0 + h, 0, x0 + w / 2, y0 + h, h * 1.3);
-  g.addColorStop(0, rgba(col, .3)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
-  cx.globalAlpha = wA; cx.textAlign = 'left'; const tx = x0 + pad, tw = w - pad * 2, th = h - pad * 2;
+function sideWall(x0, side, t) {   // hochauflösende Wand neben der Bühne, von oben bis unten
+  const y0 = oy + sh * .02, w = ww, h = H - 14 - y0, pad = Math.round(w * .1), r = 8;
+  cx.fillStyle = '#16171f'; rr(x0 - 4, y0 - 4, w + 8, h + 8, r + 3); cx.fill();
+  cx.save(); rr(x0, y0, w, h, r); cx.clip(); cx.fillStyle = '#06070d'; cx.fillRect(x0, y0, w, h);
+  const n = wShown, col = n ? n.col : side === 'l' ? '#34c759' : '#ff9f0a';
+  let g = cx.createRadialGradient(x0 + w / 2, y0 + h * .85, 0, x0 + w / 2, y0 + h * .85, h * .9); g.addColorStop(0, rgba(col, .26)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
+  g = cx.createRadialGradient(x0 + w * .2, y0, 0, x0 + w * .2, y0, h * .6); g.addColorStop(0, rgba(col, .12)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
+  cx.globalAlpha = wA; cx.textAlign = 'left'; const tx = x0 + pad, tw = w - pad * 2, ty = y0 + pad, th = h - pad * 2, k = w / 260;
   if (!n) {
-    const big = side === 'l' ? L(HEAD.l) : L(HEAD.r);
-    fitText([...big.map(t => ({ t, size: 30 * U, weight: 800, col: side === 'l' ? '#f2f2f7' : '#34c759' })), ...(side === 'r' ? [{ t: L(HEAD.sub), size: 13 * U, weight: 600, col: '#c9c9d4', gap: 0 }] : [])].map((p, i, a) => i === a.length - 1 || (side === 'r' && i === 1) ? { ...p, gap: 10 * U } : p), tx, y0 + pad, tw, th);
+    if (side === 'l') fitText(L(HEAD.l).map((t, i, a) => ({ t, size: 40 * k, weight: 800, col: '#f2f2f7', gap: i === a.length - 1 ? 0 : 0 })), tx, ty, tw, th);
+    else fitText([...L(HEAD.r).map((t, i) => ({ t, size: 40 * k, weight: 800, col: '#34c759', gap: i === 1 ? 18 * k : 0 })), { t: L(HEAD.sub), size: 17 * k, weight: 600, col: '#c9c9d4' }], tx, ty, tw, th);
   } else if (side === 'l') {
     const kick = n.parent ? L(n.parent.t) : n.cat === 'core' ? L(n.s) : L(CAT[n.cat].n);
-    fitText([{ t: kick.toUpperCase(), size: 12 * U, weight: 800, col: n.col, gap: 6 * U }, { t: L(n.t), size: 28 * U, weight: 800, col: '#f2f2f7', gap: 6 * U }, ...(n.parent || n.cat === 'core' ? [] : [{ t: L(n.s), size: 14 * U, weight: 600, col: '#a5a5b4' }])], tx, y0 + pad, tw, th);
+    let top = ty;
+    if (n.cat === 'core') { const R = w * .26; cx.fillStyle = '#0b0b0d'; cx.beginPath(); cx.arc(x0 + w / 2, ty + R, R * .86, 0, 6.2832); cx.fill(); logo(n, x0 + w / 2, ty + R, R, t); top = ty + R * 2 + 14 * k; cx.textAlign = 'left'; }
+    fitText([{ t: kick.toUpperCase(), size: 14 * k, weight: 800, col: n.col, gap: 8 * k }, { t: L(n.t), size: 36 * k, weight: 800, col: '#f2f2f7', gap: 8 * k },
+      ...(n.parent || n.cat === 'core' ? [] : [{ t: L(n.s), size: 17 * k, weight: 600, col: '#a5a5b4' }])], tx, top, tw, ty + th - top);
   } else {
-    const parts = [{ t: L(n.p), size: 16 * U, weight: 600, col: '#e9e9f0', gap: 8 * U }];
-    if (n.kids) n.kids.forEach(k => parts.push({ t: '• ' + L(k.t), size: 13 * U, weight: 700, col: n.col }));
-    if (n.href) parts.push({ t: (de() ? 'Klicken: mehr zu ' : 'Click: more on ') + L(n.t), size: 12 * U, weight: 600, col: '#8a8a99' });
-    fitText(parts, tx, y0 + pad, tw, th);
+    const parts = [{ t: L(n.p), size: 19 * k, weight: 600, col: '#e9e9f0', gap: 16 * k }];
+    if (n.kids) n.kids.forEach(c => parts.push({ t: '● ' + L(c.t), size: 15 * k, weight: 700, col: n.col, gap: 4 * k }));
+    if (n.href) parts.push({ t: (de() ? 'Klicken: mehr zu ' : 'Click: more on ') + L(n.t) + ' →', size: 14 * k, weight: 700, col: '#8a8a99' });
+    fitText(parts, tx, ty, tw, th);
   }
-  cx.globalAlpha = 1; cx.fillStyle = grid; cx.fillRect(x0, y0, w, h); cx.restore();
+  cx.globalAlpha = 1; g = cx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, 'rgba(255,255,255,.035)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
+  cx.restore();
 }
 function sideWalls(t, dt) {
   const want = sel || peek;
   if (wShown !== want) { wA -= dt / (RM ? 16 : 120); if (wA <= 0) { wShown = want; wA = 0; } } else wA = Math.min(1, wA + dt / (RM ? 16 : 160));
-  sideWall(X(.03), 'l', t); sideWall(X(.97) - sw * .205, 'r', t);
+  sideWall(ox - wg - ww, 'l', t); sideWall(ox + sw + wg, 'r', t);
 }
 const PAL = [['#34c759', '#ff9f0a'], ['#0a84ff', '#bf5af2'], ['#bf5af2', '#ff6fae'], ['#ffd60a', '#0a84ff'], ['#34c759', '#64d2ff']];
 function wall(t, focus) {
@@ -318,8 +325,8 @@ function stageBand(t) {
   cx.fillStyle = cx.strokeStyle = SIL; cx.lineCap = cx.lineJoin = 'round'; const b = t / 500;
   for (const [kind, sc] of [['drums', .92], ['keys', 1], ['gtr', 1], ['voc', 1.04], ['bass', 1]]) {
     cx.save(); cx.translate(X(BX[kind]), base - (kind === 'drums' ? 14 * s : 0)); cx.scale(s * sc, s * sc); player(kind, b); cx.restore(); cx.fillStyle = cx.strokeStyle = SIL; }
-  const g = cx.createLinearGradient(0, base, 0, H); g.addColorStop(0, '#0b0c12'); g.addColorStop(1, '#05060b'); cx.fillStyle = g; cx.fillRect(0, base, W, H - base);
-  cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, base + .5); cx.lineTo(W, base + .5); cx.stroke();
+  const g = cx.createLinearGradient(0, base, 0, H); g.addColorStop(0, '#0b0c12'); g.addColorStop(1, '#05060b'); cx.fillStyle = g; cx.fillRect(ox - wg, base, sw + 2 * wg, H - base);
+  cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(ox - wg, base + .5); cx.lineTo(ox + sw + wg, base + .5); cx.stroke();
 }
 function audience(t) {
   cx.fillStyle = cx.strokeStyle = '#020307'; cx.lineCap = 'round';
