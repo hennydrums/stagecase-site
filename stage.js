@@ -82,7 +82,7 @@ N.forEach((n, i) => { n.ph = i * 1.7; n.e = 0; if (n.cat !== 'core') n.col = CAT
 
 // ---------------- Bühne: Geometrie
 let W = 0, H = 0, DPR = 1, U = 1, T = 0, sw = 0, sh = 0, ox = 0, oy = 0, base = 0, s = 1, haze = [], crowd = [], grid = null;
-const STAGE = { sc: [.5, .305], go: [.315, .335], pl: [.685, .335], light: [.62, .065], cloud: [.9, .17], live: [.052, .655], push: [.09, .71], ctrl: [.385, .885], mix: [.945, .69] };
+const STAGE = { sc: [.5, .305], go: [.315, .335], pl: [.685, .335], light: [.62, .065], cloud: [.9, .17], ctrl: [.385, .885], mix: [.945, .69] };
 const CORE_R = { sc: .095, go: .068, pl: .068 };
 const DIR = { light: Math.PI / 2, ctrl: -Math.PI / 2 - .35, pre: -2.2, mix: -2.45 };
 const BX = { keys: .17, gtr: .335, drums: .5, voc: .655, bass: .82 };
@@ -95,6 +95,7 @@ function resize() {
   U = Math.max(.62, Math.min(1.2, sw / 1000));
   for (const n of N) { if (STAGE[n.id]) n.xy = [X(STAGE[n.id][0]), Y(STAGE[n.id][1])]; }
   byId.pre.xy = [X(BX.keys), base - 96 * s]; byId.tab.xy = [X(.735), base - 118 * s];
+  byId.live.xy = [X(.425), base - 124 * s]; byId.push.xy = [X(.575), base - 100 * s];   // Mac und Push beim Drummer
   haze = Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Y(.1) + Math.random() * (base - Y(.1)), r: (40 + Math.random() * 120) * U, v: (Math.random() - .5) * .01, a: Math.random() }));
   crowd = []; for (let x = -10; x < W + 20; x += (20 + Math.random() * 14) * U) crowd.push({ x, y: Math.min(H - 8 * U, base + 46 * U) + Math.random() * 12 * U, r: (8 + Math.random() * 3) * U, ph: Math.random() * 6.28, arm: Math.random() < .22 ? (Math.random() < .5 ? -1 : 1) : 0 });
   const g = document.createElement('canvas'), k = Math.max(4, Math.round(5 * U)); g.width = g.height = k; const gx = g.getContext('2d');
@@ -226,7 +227,6 @@ function player(kind, b) {
 // ---------------- Bühne: Zeichnen
 const bx = cx;   // Silhouetten-Funktionen zeichnen hier direkt auf die Bühne
 const PAL = [['#34c759', '#ff9f0a'], ['#0a84ff', '#bf5af2'], ['#bf5af2', '#ff6fae'], ['#ffd60a', '#0a84ff'], ['#34c759', '#64d2ff']];
-const TICK = { de: 'SETLISTE · CLICK · LEAD SHEET · IN-EAR · LICHT · LOOPER · PRESETS · ALLES FOLGT DEM SONG · ', en: 'SETLIST · CLICK · LEAD SHEET · IN-EAR · LIGHTS · LOOPERS · PRESETS · EVERYTHING FOLLOWS THE SONG · ' };
 function wall(t, focus) {
   const x0 = X(.2), y0 = Y(.13), w = X(.8) - x0, h = Y(.56) - y0, song = Math.floor(t / 8000) % PAL.length;
   cx.fillStyle = '#0d0e16'; cx.fillRect(x0 - 6 * U, y0 - 6 * U, w + 12 * U, h + 12 * U);
@@ -239,10 +239,6 @@ function wall(t, focus) {
     if (n === focus) { cx.strokeStyle = rgba(n.col, .8); cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y, R * 1.08, 0, 6.2832); cx.stroke(); }
     cx.textAlign = 'center'; txt(L(n.t), x, y + R + 20 * U, `800 ${Math.round((id === 'sc' ? 16 : 13) * U)}px ${FD}`, '#f2f2f7');
     txt(L(n.s), x, y + R + 35 * U, `500 ${Math.round(11 * U)}px ${FD}`, '#9a9aa8'); cx.globalAlpha = 1; }
-  // Laufschrift unten auf der Wand
-  const fs = Math.round(11 * U), ty = y0 + h - 8 * U; cx.font = `800 ${fs}px ${FD}`; const tw = cx.measureText(L(TICK)).width, off = RM ? 0 : (t * .04) % tw;
-  cx.fillStyle = 'rgba(0,0,0,.5)'; cx.fillRect(x0, ty - fs - 4 * U, w, fs + 10 * U); cx.textAlign = 'left';
-  for (let x = x0 - off; x < x0 + w; x += tw) txt(L(TICK), x, ty, `800 ${fs}px ${FD}`, PAL[song][1]);
   cx.fillStyle = grid; cx.fillRect(x0, y0, w, h); cx.restore();
 }
 function rig(t) {
@@ -262,8 +258,8 @@ function rig(t) {
 }
 function props() {
   cx.fillStyle = cx.strokeStyle = SIL; cx.lineCap = 'round';
-  const tl = X(.015), tr = X(.115), ty = base - 66 * s;                         // Mac-Tisch links
-  cx.fillRect(tl, ty, tr - tl, 5 * s); cx.lineWidth = 4 * s; cx.beginPath(); cx.moveTo(tl + 6 * s, ty); cx.lineTo(tl + 6 * s, base); cx.moveTo(tr - 6 * s, ty); cx.lineTo(tr - 6 * s, base); cx.stroke();
+  const rz = base - 14 * s; cx.lineWidth = 3 * s;                               // Ständer für Mac und Push neben dem Schlagzeug
+  for (const id of ['live', 'push']) { const [x, y] = byId[id].xy; cx.beginPath(); cx.moveTo(x, rz); cx.lineTo(x, y + 6 * s); cx.moveTo(x - 10 * s, rz); cx.lineTo(x, rz - 12 * s); cx.lineTo(x + 10 * s, rz); cx.stroke(); }
   const [lx, ly] = byId.live.xy; cx.fillStyle = '#1b1d28'; cx.fillRect(lx - 22 * s, ly - 14 * s, 44 * s, 28 * s); cx.fillStyle = 'rgba(220,230,255,.5)'; cx.fillRect(lx - 19 * s, ly - 11 * s, 38 * s, 22 * s);
   const [px, py] = byId.push.xy; cx.fillStyle = '#111218'; cx.fillRect(px - 16 * s, py - 4 * s, 32 * s, 8 * s);
   for (let i = 0; i < 8; i++) { cx.fillStyle = ['#34c759', '#ff9f0a', '#0a84ff', '#ff6b5b'][(i + Math.floor(T / 500)) % 4]; cx.fillRect(px - 14 * s + i * 3.6 * s, py - 2 * s, 2.4 * s, 2.4 * s); }
@@ -305,7 +301,7 @@ function label(a, b, x, y, big) {
 let last = 0, vis = true, raf = 0;
 function txt(s, x, y, font, col) { cx.font = font; cx.fillStyle = col; cx.fillText(s, x, y); }
 function frame(t) {
-  raf = 0; const dt = Math.min(50, t - last || 16); last = t; T = t;
+  raf = 0; if (!W || !H) return; const dt = Math.min(50, t - last || 16); last = t; T = t;
   for (const n of N) if (n.kids) { const tg = cur() === n ? 1 : 0; n.e += (tg - n.e) * Math.min(1, dt / (RM ? 16 : 140)); if (Math.abs(tg - n.e) < .002) n.e = tg; }
   const bg = cx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#04050a'); bg.addColorStop(1, '#090a11'); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
   const focus = sel || hov || hovG, fset = focus ? linked(focus) : null, on = (n) => !fset || fset.has((n.parent || n).id);
@@ -326,7 +322,7 @@ function frame(t) {
         cx.textAlign = ux < -.35 ? 'right' : ux > .35 ? 'left' : 'center'; label(L(k.t), L(k.s), x + ux * off, y + uy * off + (uy < -.35 ? -8 * U : uy > .35 ? 12 * U : 4 * U)); cx.globalAlpha = on(g) ? 1 : .3; } }
     cx.globalAlpha = 1; }
   for (const n of N) { if (n.cat === 'core') continue; const [x, y] = n.xy, R = (n.kids ? 8 : 6) * U; cx.globalAlpha = on(n) ? 1 : .3; lamp(n, x, y, R, focus, t);
-    const up = n.id === 'ctrl' || n.id === 'tab' || n.id === 'pre'; cx.textAlign = n.id === 'live' || n.id === 'push' ? 'left' : n.id === 'mix' || n.id === 'cloud' ? 'right' : 'center';
+    const up = ['ctrl', 'tab', 'pre', 'live', 'push'].includes(n.id); cx.textAlign = n.id === 'mix' || n.id === 'cloud' ? 'right' : 'center';
     const lx = cx.textAlign === 'left' ? x + R * 2.2 : cx.textAlign === 'right' ? x - R * 2.2 : x, ly = up ? y - R * 2.4 - 16 * U : (cx.textAlign === 'center' ? y + R * 2.2 + 13 * U : y + 4 * U);
     label(n.kids ? `${L(n.t)} · ${n.kids.length}` : L(n.t), L(n.s), lx, ly, !!n.kids); cx.globalAlpha = 1; }
   audience(t);
