@@ -109,7 +109,7 @@ function pos(n) { if (n.parent) return kidPos(n); if (!n.kids || !n.e) return n.
 function ring(g) {   // Kreis für die Unter-Lichter; rückt vom Rand weg, damit Lichter und Beschriftungen frei stehen
   const n = g.kids.length, R = (n > 4 ? 100 : n > 3 ? 88 : 78) * U, mx = R + 125 * U, [gx, gy] = g.xy;
   const lo = ox + mx, hi = ox + sw - mx;   // innerhalb der Bühne, nicht über die Seitenwände
-  return [lo > hi ? ox + sw / 2 : Math.max(lo, Math.min(hi, gx)), Math.max(R + 42 * U, Math.min(H - R - 72 * U, gy)), R];
+  return [lo > hi ? ox + sw / 2 : Math.max(lo, Math.min(hi, gx)), Math.max(R + 42 * U, Math.min(Math.min(H - 14, base + 34 * U) - R - 30 * U, gy)), R];
 }
 function kidPos(k) {   // gleichmäßig im Kreis um das (mitwandernde) Gruppenlicht
   const g = k.parent, n = g.kids.length, [cxk, cyk, R] = ring(g), [gx, gy] = g.xy, e = ease(g.e);
@@ -361,7 +361,7 @@ function frame(t) {
   for (const n of N) if (n.kids) { const tg = cur() === n ? 1 : 0; n.e += (tg - n.e) * Math.min(1, dt / (RM ? 16 : 140)); if (Math.abs(tg - n.e) < .002) n.e = tg; }
   const bg = cx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#04050a'); bg.addColorStop(1, '#090a11'); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
   const focus = sel || hov || hovG, fset = focus ? linked(focus) : null, on = (n) => !fset || fset.has((n.parent || n).id);
-  wall(t, focus); sideWalls(t, dt); rig(t); stageBand(t); props();
+  wall(t, focus); sideWalls(t, dt); rig(t); stageBand(t); props(); audience(t);   // Publikum vor der Bühne, aber hinter allen Lichtern und Beschriftungen
   // Verbindungen nur zum gewählten Licht, Signale als Lichtpunkte
   if (focus) for (const [a, b2] of E) { const A = byId[a], B = byId[b2]; if (!(on(A) && on(B))) continue; const [x1, y1] = pos(A), [x2, y2] = pos(B);
     cx.strokeStyle = rgba(A.cat === 'core' ? B.col : A.col, .45); cx.lineWidth = 1; cx.setLineDash([3, 5]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.setLineDash([]); }
@@ -382,7 +382,6 @@ function frame(t) {
     const lx = cx.textAlign === 'left' ? x + R * 2.2 : cx.textAlign === 'right' ? x - R * 2.2 : x, ly = up ? y - R * 2.4 - 16 * U : (cx.textAlign === 'center' ? y + R * 2.2 + 13 * U : y + 4 * U);
     if (n.kids) cx.globalAlpha *= 1 - n.e;   // offen: Titel steht in der Karte, die Unter-Lichter brauchen den Platz
     label(n.kids ? `${L(n.t)} · ${n.kids.length}` : L(n.t), L(n.s), lx, ly, !!n.kids); cx.globalAlpha = 1; }
-  audience(t);
   if (vis) raf = requestAnimationFrame(frame);
 }
 for (let i = 0; i < 6; i++) { spawn(); sig[sig.length - 1].t = Math.random(); }
