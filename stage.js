@@ -77,6 +77,7 @@ const N = [
 ];
 const E = [['sc','live'],['live','push'],['sc','ctrl'],['live','ctrl'],['sc','pre'],['go','pre'],['pl','pre'],['sc','light'],['go','light'],
   ['sc','mix'],['sc','tab'],['go','tab'],['sc','cloud',1],['go','cloud',1],['pl','cloud',1]];
+N.splice(N.findIndex(n => n.id === 'push'), 1); for (let i = E.length - 1; i >= 0; i--) if (E[i].includes('push')) E.splice(i, 1);   // Entwurf: ohne Push
 const byId = Object.fromEntries(N.map(n => [n.id, n]));
 N.forEach((n, i) => { n.ph = i * 1.7; n.e = 0; if (n.cat !== 'core') n.col = CAT[n.cat].c; if (n.kids) n.kids.forEach((k, j) => Object.assign(k, { parent: n, cat: n.cat, col: n.col, i: j })); });
 
@@ -95,7 +96,7 @@ function resize() {
   U = Math.max(.62, Math.min(1.2, sw / 1000));
   for (const n of N) { if (STAGE[n.id]) n.xy = [X(STAGE[n.id][0]), Y(STAGE[n.id][1])]; }
   byId.pre.xy = [X(BX.keys), base - 96 * s]; byId.tab.xy = [X(.735), base - 118 * s];
-  byId.live.xy = [X(.425), base - 124 * s]; byId.push.xy = [X(.575), base - 100 * s];   // Mac und Push beim Drummer
+  byId.live.xy = [X(.425), base - 124 * s];   // Mac beim Drummer
   haze = Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Y(.1) + Math.random() * (base - Y(.1)), r: (40 + Math.random() * 120) * U, v: (Math.random() - .5) * .01, a: Math.random() }));
   crowd = []; for (let x = -10; x < W + 20; x += (20 + Math.random() * 14) * U) crowd.push({ x, y: Math.min(H - 8 * U, base + 46 * U) + Math.random() * 12 * U, r: (8 + Math.random() * 3) * U, ph: Math.random() * 6.28, arm: Math.random() < .22 ? (Math.random() < .5 ? -1 : 1) : 0 });
   const g = document.createElement('canvas'), k = Math.max(4, Math.round(5 * U)); g.width = g.height = k; const gx = g.getContext('2d');
@@ -103,11 +104,14 @@ function resize() {
 }
 new ResizeObserver(resize).observe(box);
 const ease = (v) => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
-function pos(n) { return n.parent ? kidPos(n) : n.xy; }
-function kidPos(k) {
-  const g = k.parent, [gx, gy] = g.xy, n = g.kids.length, d = DIR[g.id] ?? -Math.PI / 2, spread = Math.min(2.4, .6 * (n - 1));
-  const a = n === 1 ? d : d - spread / 2 + k.i * spread / (n - 1), R = (g.id === 'light' ? 130 : 105) * U;
-  const ex = Math.max(60, Math.min(W - 60, gx + Math.cos(a) * R)), ey = Math.max(30, Math.min(H - 50, gy + Math.sin(a) * R)), e = ease(g.e);
+function pos(n) { if (n.parent) return kidPos(n); if (!n.kids || !n.e) return n.xy; const [cxk, cyk] = ring(n), e = ease(n.e); return [n.xy[0] + (cxk - n.xy[0]) * e, n.xy[1] + (cyk - n.xy[1]) * e]; }
+function ring(g) {   // Kreis für die Unter-Lichter; rückt vom Rand weg, damit Lichter und Beschriftungen frei stehen
+  const n = g.kids.length, R = (n > 4 ? 100 : n > 3 ? 88 : 78) * U, mx = R + 125 * U, [gx, gy] = g.xy;
+  return [Math.max(mx, Math.min(W - mx, gx)), Math.max(R + 42 * U, Math.min(H - R - 72 * U, gy)), R];
+}
+function kidPos(k) {   // gleichmäßig im Kreis um das (mitwandernde) Gruppenlicht
+  const g = k.parent, n = g.kids.length, [cxk, cyk, R] = ring(g), [gx, gy] = g.xy, e = ease(g.e);
+  const a = -Math.PI / 2 + Math.PI / n + k.i * 2 * Math.PI / n, ex = cxk + Math.cos(a) * R, ey = cyk + Math.sin(a) * R;
   return [gx + (ex - gx) * e, gy + (ey - gy) * e];
 }
 // ---------------- Logos
@@ -259,10 +263,8 @@ function rig(t) {
 function props() {
   cx.fillStyle = cx.strokeStyle = SIL; cx.lineCap = 'round';
   const rz = base - 14 * s; cx.lineWidth = 3 * s;                               // Ständer für Mac und Push neben dem Schlagzeug
-  for (const id of ['live', 'push']) { const [x, y] = byId[id].xy; cx.beginPath(); cx.moveTo(x, rz); cx.lineTo(x, y + 6 * s); cx.moveTo(x - 10 * s, rz); cx.lineTo(x, rz - 12 * s); cx.lineTo(x + 10 * s, rz); cx.stroke(); }
+  for (const id of ['live']) { const [x, y] = byId[id].xy; cx.beginPath(); cx.moveTo(x, rz); cx.lineTo(x, y + 6 * s); cx.moveTo(x - 10 * s, rz); cx.lineTo(x, rz - 12 * s); cx.lineTo(x + 10 * s, rz); cx.stroke(); }
   const [lx, ly] = byId.live.xy; cx.fillStyle = '#1b1d28'; cx.fillRect(lx - 22 * s, ly - 14 * s, 44 * s, 28 * s); cx.fillStyle = 'rgba(220,230,255,.5)'; cx.fillRect(lx - 19 * s, ly - 11 * s, 38 * s, 22 * s);
-  const [px, py] = byId.push.xy; cx.fillStyle = '#111218'; cx.fillRect(px - 16 * s, py - 4 * s, 32 * s, 8 * s);
-  for (let i = 0; i < 8; i++) { cx.fillStyle = ['#34c759', '#ff9f0a', '#0a84ff', '#ff6b5b'][(i + Math.floor(T / 500)) % 4]; cx.fillRect(px - 14 * s + i * 3.6 * s, py - 2 * s, 2.4 * s, 2.4 * s); }
   const ml = X(.895), mr = X(.995), my = base - 66 * s; cx.fillStyle = cx.strokeStyle = SIL;   // Monitorpult rechts
   cx.fillRect(ml, my, mr - ml, 5 * s); cx.beginPath(); cx.moveTo(ml + 6 * s, my); cx.lineTo(ml + 6 * s, base); cx.moveTo(mr - 6 * s, my); cx.lineTo(mr - 6 * s, base); cx.stroke();
   const [mx, mmy] = byId.mix.xy; cx.fillStyle = '#14151d'; cx.fillRect(mx - 26 * s, mmy - 8 * s, 52 * s, 16 * s);
@@ -321,9 +323,10 @@ function frame(t) {
       if (g.e > .55) { cx.globalAlpha = (on(g) ? 1 : .3) * (g.e - .55) / .45; const dx = x - gx, dy = y - gy, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, off = R * 1.8 + 8 * U;
         cx.textAlign = ux < -.35 ? 'right' : ux > .35 ? 'left' : 'center'; label(L(k.t), L(k.s), x + ux * off, y + uy * off + (uy < -.35 ? -8 * U : uy > .35 ? 12 * U : 4 * U)); cx.globalAlpha = on(g) ? 1 : .3; } }
     cx.globalAlpha = 1; }
-  for (const n of N) { if (n.cat === 'core') continue; const [x, y] = n.xy, R = (n.kids ? 8 : 6) * U; cx.globalAlpha = on(n) ? 1 : .3; lamp(n, x, y, R, focus, t);
-    const up = ['ctrl', 'tab', 'pre', 'live', 'push'].includes(n.id); cx.textAlign = n.id === 'mix' || n.id === 'cloud' ? 'right' : 'center';
+  for (const n of N) { if (n.cat === 'core') continue; const [x, y] = pos(n), R = (n.kids ? 8 : 6) * U; cx.globalAlpha = on(n) ? 1 : .3; lamp(n, x, y, R, focus, t);
+    const up = ['ctrl', 'tab', 'pre', 'live'].includes(n.id); cx.textAlign = n.id === 'mix' || n.id === 'cloud' ? 'right' : 'center';
     const lx = cx.textAlign === 'left' ? x + R * 2.2 : cx.textAlign === 'right' ? x - R * 2.2 : x, ly = up ? y - R * 2.4 - 16 * U : (cx.textAlign === 'center' ? y + R * 2.2 + 13 * U : y + 4 * U);
+    if (n.kids) cx.globalAlpha *= 1 - n.e;   // offen: Titel steht in der Karte, die Unter-Lichter brauchen den Platz
     label(n.kids ? `${L(n.t)} · ${n.kids.length}` : L(n.t), L(n.s), lx, ly, !!n.kids); cx.globalAlpha = 1; }
   audience(t);
   if (vis) raf = requestAnimationFrame(frame);
