@@ -83,8 +83,8 @@ N.forEach((n, i) => { n.ph = i * 1.7; n.e = 0; if (n.cat !== 'core') n.col = CAT
 
 // ---------------- Bühne: Geometrie
 let W = 0, H = 0, DPR = 1, U = 1, T = 0, sw = 0, sh = 0, ox = 0, oy = 0, base = 0, s = 1, haze = [], crowd = [], grid = null;
-const STAGE = { sc: [.5, .305], go: [.315, .335], pl: [.685, .335], light: [.62, .065], cloud: [.9, .17], ctrl: [.385, .885], mix: [.945, .69] };
-const CORE_R = { sc: .095, go: .068, pl: .068 };
+const STAGE = { sc: [.5, .305], go: [.355, .335], pl: [.645, .335], light: [.62, .065], cloud: [.7, .17], ctrl: [.385, .885], mix: [.945, .69] };
+const CORE_R = { sc: .09, go: .062, pl: .062 };
 const DIR = { light: Math.PI / 2, ctrl: -Math.PI / 2 - .35, pre: -2.2, mix: -2.45 };
 const BX = { keys: .17, gtr: .335, drums: .5, voc: .655, bass: .82 };
 const FIX = [.1, .2, .3, .4, .5, .73, .82, .92];
@@ -135,7 +135,7 @@ let sel = null, hov = null, open = null, hovG = null, peek = null, peekT = 0;
 const cur = () => open || hovG;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
-  const n = sel || peek; card.hidden = !n;
+  const n = sel; card.hidden = !n;   // Karte nur noch nach Klick; beim Drüberfahren zeigen die Seitenwände die Infos
   if (n) { const [px, py] = pos(n), u = card.parentElement.style, low = py < H * .45;   // Karte in die gegenüberliegende Ecke
     u.justifyContent = px < W / 2 ? 'flex-end' : 'flex-start'; u.top = low ? 'auto' : '0'; u.bottom = low ? '0' : 'auto'; u.alignItems = low ? 'flex-end' : 'flex-start'; } if (!n) { card.innerHTML = ''; return; }
   card.style.borderColor = rgba(n.col, .45);
@@ -230,9 +230,49 @@ function player(kind, b) {
 }
 // ---------------- Bühne: Zeichnen
 const bx = cx;   // Silhouetten-Funktionen zeichnen hier direkt auf die Bühne
+// ---------------- Seitenwände: tragen die Überschrift, beim Drüberfahren die Infos zum Licht oder Produkt
+const HEAD = {
+  l: { de: ['Der Musical', 'Director für', 'deine Band'], en: ['The musical', 'director for', 'your band'] },
+  r: { de: ['mit oder', 'ohne DAW.'], en: ['with or', 'without a DAW.'] },
+  sub: { de: 'Setliste, Click, Lead Sheet, In-Ear, Licht und Geräte – alles folgt dem Song.', en: 'Setlist, click, lead sheet, in-ear, lights and devices – everything follows the song.' } };
+let wShown = null, wA = 1;
+function wrap(str, maxW) { const out = []; let line = ''; for (const w of String(str).split(' ')) { const t = line ? line + ' ' + w : w; if (line && cx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+function fitText(parts, x, y, w, h) {   // parts: [{t, size, weight, col, gap}] – verkleinert, bis alles in die Wand passt
+  for (let k = 1; k > .45; k -= .06) { let lines = [], tot = 0;
+    for (const p of parts) { cx.font = `${p.weight} ${Math.round(p.size * k)}px ${FD}`; const ls = wrap(p.t, w); lines.push([p, ls, k]); tot += ls.length * p.size * k * 1.22 + (p.gap || 0) * k; }
+    if (tot <= h || k <= .5) { let yy = y + Math.max(0, (h - tot) / 2);
+      for (const [p, ls, kk] of lines) { const fs = p.size * kk; for (const l of ls) { yy += fs * 1.22; txt(l, x, yy - fs * .25, `${p.weight} ${Math.round(fs)}px ${FD}`, p.col); } yy += (p.gap || 0) * kk; }
+      return; } }
+}
+function sideWall(x0, side, t) {
+  const y0 = Y(.15), w = sw * .205, h = Y(.49) - y0, pad = 12 * U;
+  cx.fillStyle = '#0d0e16'; cx.fillRect(x0 - 5 * U, y0 - 5 * U, w + 10 * U, h + 10 * U);
+  cx.save(); cx.beginPath(); cx.rect(x0, y0, w, h); cx.clip(); cx.fillStyle = '#05060c'; cx.fillRect(x0, y0, w, h);
+  const n = wShown, col = n ? n.col : side === 'l' ? '#34c759' : '#ff9f0a', g = cx.createRadialGradient(x0 + w / 2, y0 + h, 0, x0 + w / 2, y0 + h, h * 1.3);
+  g.addColorStop(0, rgba(col, .3)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.fillRect(x0, y0, w, h);
+  cx.globalAlpha = wA; cx.textAlign = 'left'; const tx = x0 + pad, tw = w - pad * 2, th = h - pad * 2;
+  if (!n) {
+    const big = side === 'l' ? L(HEAD.l) : L(HEAD.r);
+    fitText([...big.map(t => ({ t, size: 30 * U, weight: 800, col: side === 'l' ? '#f2f2f7' : '#34c759' })), ...(side === 'r' ? [{ t: L(HEAD.sub), size: 13 * U, weight: 600, col: '#c9c9d4', gap: 0 }] : [])].map((p, i, a) => i === a.length - 1 || (side === 'r' && i === 1) ? { ...p, gap: 10 * U } : p), tx, y0 + pad, tw, th);
+  } else if (side === 'l') {
+    const kick = n.parent ? L(n.parent.t) : n.cat === 'core' ? L(n.s) : L(CAT[n.cat].n);
+    fitText([{ t: kick.toUpperCase(), size: 12 * U, weight: 800, col: n.col, gap: 6 * U }, { t: L(n.t), size: 28 * U, weight: 800, col: '#f2f2f7', gap: 6 * U }, ...(n.parent || n.cat === 'core' ? [] : [{ t: L(n.s), size: 14 * U, weight: 600, col: '#a5a5b4' }])], tx, y0 + pad, tw, th);
+  } else {
+    const parts = [{ t: L(n.p), size: 16 * U, weight: 600, col: '#e9e9f0', gap: 8 * U }];
+    if (n.kids) n.kids.forEach(k => parts.push({ t: '• ' + L(k.t), size: 13 * U, weight: 700, col: n.col }));
+    if (n.href) parts.push({ t: (de() ? 'Klicken: mehr zu ' : 'Click: more on ') + L(n.t), size: 12 * U, weight: 600, col: '#8a8a99' });
+    fitText(parts, tx, y0 + pad, tw, th);
+  }
+  cx.globalAlpha = 1; cx.fillStyle = grid; cx.fillRect(x0, y0, w, h); cx.restore();
+}
+function sideWalls(t, dt) {
+  const want = sel || peek;
+  if (wShown !== want) { wA -= dt / (RM ? 16 : 120); if (wA <= 0) { wShown = want; wA = 0; } } else wA = Math.min(1, wA + dt / (RM ? 16 : 160));
+  sideWall(X(.03), 'l', t); sideWall(X(.97) - sw * .205, 'r', t);
+}
 const PAL = [['#34c759', '#ff9f0a'], ['#0a84ff', '#bf5af2'], ['#bf5af2', '#ff6fae'], ['#ffd60a', '#0a84ff'], ['#34c759', '#64d2ff']];
 function wall(t, focus) {
-  const x0 = X(.2), y0 = Y(.13), w = X(.8) - x0, h = Y(.56) - y0, song = Math.floor(t / 8000) % PAL.length;
+  const x0 = X(.265), y0 = Y(.13), w = X(.735) - x0, h = Y(.56) - y0, song = Math.floor(t / 8000) % PAL.length;
   cx.fillStyle = '#0d0e16'; cx.fillRect(x0 - 6 * U, y0 - 6 * U, w + 12 * U, h + 12 * U);
   cx.save(); cx.beginPath(); cx.rect(x0, y0, w, h); cx.clip();
   cx.fillStyle = '#05060c'; cx.fillRect(x0, y0, w, h);
@@ -307,7 +347,7 @@ function frame(t) {
   for (const n of N) if (n.kids) { const tg = cur() === n ? 1 : 0; n.e += (tg - n.e) * Math.min(1, dt / (RM ? 16 : 140)); if (Math.abs(tg - n.e) < .002) n.e = tg; }
   const bg = cx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#04050a'); bg.addColorStop(1, '#090a11'); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
   const focus = sel || hov || hovG, fset = focus ? linked(focus) : null, on = (n) => !fset || fset.has((n.parent || n).id);
-  wall(t, focus); rig(t); stageBand(t); props();
+  wall(t, focus); sideWalls(t, dt); rig(t); stageBand(t); props();
   // Verbindungen nur zum gewählten Licht, Signale als Lichtpunkte
   if (focus) for (const [a, b2] of E) { const A = byId[a], B = byId[b2]; if (!(on(A) && on(B))) continue; const [x1, y1] = pos(A), [x2, y2] = pos(B);
     cx.strokeStyle = rgba(A.cat === 'core' ? B.col : A.col, .45); cx.lineWidth = 1; cx.setLineDash([3, 5]); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); cx.setLineDash([]); }

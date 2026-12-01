@@ -136,7 +136,9 @@
   .u-crawl .end { margin-top: 2.2em; font: 800 clamp(20px, 2.8vw, 32px)/1.2 "Avenir Next", -apple-system, Helvetica, Arial; color: #f2f2f2; }
   @media (prefers-reduced-motion: reduce) { .u-crawl .in { animation: none; transform: translateX(-50%) rotateX(34deg) translateY(-18%); } }
   #uni + .wrap .ask { margin-top: 34px; }
-  @media (max-width: 700px) { #uni { display: none; } .u-card p { font-size: 13px; } }
+  #uni .u-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+  @media (max-width: 700px) { #uni { display: block; height: auto; background: none; overflow: visible; } #uni > :not(.u-h1) { display: none; } #uni::after { display: none; }
+    #uni .u-h1 { position: static; width: auto; height: auto; clip: auto; padding: 28px 16px 0; font: 800 30px/1.1 "Avenir Next", -apple-system, Helvetica, Arial; letter-spacing: -.02em; } #uni .u-h1 em { font-style: normal; color: #34c759; } .u-card p { font-size: 13px; } }
   #uni .u-ui { padding-top: 14px; padding-bottom: 14px; }
   #uni .u-card { max-height: 60%; }
 </style>
@@ -228,6 +230,7 @@
 </div></header>
 
 <section id="uni" aria-label="StageCase-Universum: StageCase, StageCase Go, StageCase Player und alles, was daran angeschlossen ist">
+  <h1 class="u-h1" data-en="The musical director for your band – &lt;em&gt;with or without a DAW.&lt;/em&gt;">Der Musical Director für deine Band – <em>mit oder ohne DAW.</em></h1>
   <canvas class="u-sky" aria-hidden="true"></canvas>
   <div class="u-ui"><div class="u-card" aria-live="polite" hidden></div></div>
 </section>
