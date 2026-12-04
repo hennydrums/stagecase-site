@@ -27,6 +27,12 @@
   .topbar { position: sticky; top: 0; z-index: 15; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
   .topbar.sc { border-bottom-color: var(--line); }
   .topbar .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+  /* Home-Link: springt immer auf die Startseite stagecase.app (Produkte) zurueck */
+  .topbar .home { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 10px 0 8px; border-radius: 8px; border: 1px solid #2c2c32;
+    color: #a6a6ae; text-decoration: none; font: 700 12.5px -apple-system, Helvetica, Arial; transition: color .2s, border-color .2s; }
+  .topbar .home:hover { color: #f2f2f2; border-color: #6b6b74; }
+  .topbar .lang { white-space: nowrap; flex: none; }   /* DE und EN bleiben nebeneinander */
+  @media (max-width: 700px) { .topbar .home span { display: none; } .topbar .home { padding: 0 6px; } .topbar .fam { display: none; } }   /* schmal: Home ersetzt die Produkt-Pille (beide fuehren zur Startseite) */
   .topbar .lg { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; text-decoration: none; color: var(--fg); margin-right: auto; }
   .topbar .lg svg { width: 26px; height: 26px; } .topbar .lg i { font-style: normal; color: var(--or); }
   .topbar .nl { display: flex; gap: 20px; font-size: 14px; } .topbar .nl a { color: var(--dim); text-decoration: none; } .topbar .nl a:hover { color: var(--fg); }
@@ -491,6 +497,7 @@
 </head>
 <body>
 <header class="topbar" id="nav"><div class="wrap">
+  <a class="home" href="../" title="StageCase – Startseite"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span data-t="homeL">Start</span></a>
   <a class="lg" href="#top"><svg viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#34c759" stroke-width="44" stroke-linecap="round"/><path d="M256 256 V154 A102 102 0 1 1 154 256 Z" fill="#ff9f0a"/></svg><span>Stage<i>Case</i></span></a>
   <a class="fam" href="../" title="StageCase / StageCase Go"><em data-t="famL">für Live</em> <span>▾</span></a>
   <a class="fam go" href="../go/"><em data-t="famG">Ohne DAW?</em> <b>StageCase Go →</b></a>
@@ -624,6 +631,7 @@
 (() => {
   // ---------------------------------------------------------------- Texte DE / EN
   const TX = {
+    homeL: ['Home', 'Start'],
     claim: ['The musical director for Ableton Live – from the rehearsal room to the stage.', 'Der Musical Director für Ableton Live – vom Proberaum bis auf die Bühne.'],
     sub: ['Loopers, clips, setlist, lead sheet, mixer and audio interface in one app – on the Mac and on every tablet in the room. Your controllers plug straight in.',
       'Looper, Clips, Setlist, Lead Sheet, Mixer und Soundkarte in einer App – am Mac und auf jedem Tablet im Raum. Deine Controller stecken einfach mit drin.'],
