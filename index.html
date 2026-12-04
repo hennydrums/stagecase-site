@@ -136,6 +136,30 @@
   /* dritte Lage: Kacheln der Unterseite, etwas flacher */
   .leaf .tile { min-height: 84px; padding: 12px 16px 20px; } .leaf .tile b { font-size: 15px; margin-top: 6px; }
 
+  /* unter dem Case: Vergleich, Fragen, Testen (aus buehne.html) */
+  .more { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; --sc: #34c759; --go: #0a84ff; --or: #ff9f0a; font-size: 16px; line-height: 1.55; }
+  section.s { padding: 80px 0 0; }
+  section.s h3 { text-align: center; margin: 0; font: 800 clamp(26px, 3.6vw, 36px) "Avenir Next", -apple-system, Helvetica, Arial; letter-spacing: -.02em; }
+  section.s .lead { text-align: center; color: var(--dim); max-width: 620px; margin: 10px auto 30px; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cmpw { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; overflow-x: auto; }
+  .cmp th, .cmp td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: center; }
+  .cmp tr:last-child td { border-bottom: 0; }
+  .cmp td:first-child, .cmp th:first-child { text-align: left; color: var(--dim); }
+  .cmp th { font: 800 15px "Avenir Next", -apple-system, Helvetica, Arial; }
+  .cmp th.sc { color: var(--sc); } .cmp th.go { color: var(--go); }
+  .y { color: var(--fg); } .n { color: var(--faint); } .sm { display: block; color: var(--faint); font-size: 12px; }
+
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 4px; }
+  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: "+"; color: var(--faint); font-size: 22px; line-height: 1; } details[open] summary::after { content: "–"; }
+  details p { color: var(--dim); margin: 10px 0 0; }
+
+  .end { text-align: center; padding: 80px 0 60px; }
+  .end .row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .pill { text-decoration: none; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--c); color: var(--c); font-weight: 700; }
+  .pill.sc { --c: var(--sc); } .pill.go { --c: var(--go); }
   footer { position: relative; z-index: 1; max-width: 1180px; margin: 26px auto 0; padding: 18px 24px 40px; color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--faint); margin-left: 14px; text-decoration: none; } footer a:hover { color: var(--fg); }
   .note { position: fixed; left: 12px; bottom: 12px; z-index: 30; background: #ffd60a; color: #2a2300; font: 700 12px -apple-system, Helvetica, Arial; padding: 6px 10px; border-radius: 8px; }
@@ -224,6 +248,38 @@
     </div></div>
   </div>
 </main>
+<div class="more">
+  <section class="s" id="vergleich">
+    <h3 data-en="Which one fits you?">Was passt zu euch?</h3>
+    <p class="lead" data-en="The differences at a glance.">Die Unterschiede auf einen Blick.</p>
+    <div class="cmpw"><table class="cmp">
+      <tr><th></th><th class="sc">StageCase</th><th class="go">StageCase Go</th></tr>
+      <tr><td data-en="Ableton Live required">Ableton Live nötig</td><td class="y" data-en="yes">ja</td><td class="y" data-en="no">nein</td></tr>
+      <tr><td data-en="Click and count-in">Click und Einzähler</td><td class="y" data-en="from Live">aus Live</td><td class="y" data-en="built in&lt;span class=&quot;sm&quot;&gt;via audio interface&lt;/span&gt;">eingebaut<span class="sm">über Audio-Interface</span></td></tr>
+      <tr><td>Playback / Backing Tracks</td><td class="y" data-en="from Live">aus Live</td><td class="y" data-en="one track per song">eine Spur je Song</td></tr>
+      <tr><td>Live-Looping</td><td class="y">✓</td><td class="n">–</td></tr>
+      <tr><td data-en="Arrangement and clips">Arrangement und Clips</td><td class="y">✓</td><td class="n">–</td></tr>
+      <tr><td data-en="Setlist, lead sheet, displays">Setliste, Lead Sheet, Displays</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td data-en="In-ear, lights, devices">In-Ear, Licht, Geräte</td><td class="y">✓ <span class="sm">Pro</span></td><td class="y">✓ <span class="sm">Pro</span></td></tr>
+      <tr><td data-en="Price Lite / Pro">Preis Lite / Pro</td><td class="y">59 € / 179 €</td><td class="y">49 € / 129 €</td></tr>
+    </table></div>
+  </section>
+
+  <section class="s">
+    <h3 data-en="Frequently asked questions">Häufige Fragen</h3>
+    <div class="faq" style="margin-top:26px">
+      <details><summary data-en="Can I switch from Go to StageCase later?">Kann ich später von Go zu StageCase wechseln?</summary><p data-en="Yes. When your band starts using Ableton Live, move up to StageCase – controls and displays stay the same.">Ja. Wenn eure Band mit Ableton Live anfängt, steigt ihr auf StageCase um – Bedienung und Displays bleiben gleich.</p></details>
+      <details><summary data-en="Do I need both?">Brauche ich beide Programme?</summary><p data-en="No. Every band needs just one: StageCase if you play with Live, otherwise StageCase Go.">Nein. Jede Band braucht nur eins: StageCase, wenn ihr mit Live spielt, sonst StageCase Go.</p></details>
+      <details><summary data-en="Which audio interface do I need for Go?">Welches Audio-Interface brauche ich für Go?</summary><p data-en="An interface with 4 outputs, for example the Behringer UMC404HD: click and cues go to the desk on their own channels, playback on two more.">Ein Interface mit 4 Ausgängen, zum Beispiel Behringer UMC404HD: Click und Ansagen gehen auf eigene Kanäle ins Pult, das Playback auf zwei weitere.</p></details>
+      <details><summary data-en="Does it run on Windows?">Läuft das auch auf Windows?</summary><p data-en="The app runs on the Mac. Displays and remotes run in the browser – on every tablet and phone.">Das Programm läuft auf dem Mac. Die Displays und Fernbedienungen laufen im Browser – auf jedem Tablet und Handy.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <h3 style="margin:0;font:800 clamp(26px,3.6vw,36px) 'Avenir Next',-apple-system,Helvetica,Arial;letter-spacing:-.02em" data-en="Try everything for 14 days – free.">14 Tage alles ausprobieren – kostenlos.</h3>
+    <div class="row"><a class="pill sc" href="downloads/" data-en="Try StageCase">StageCase testen</a><a class="pill go" href="go/" data-en="Discover StageCase Go">StageCase Go ansehen</a></div>
+  </section>
+</div>
 <footer><span>© Casework Software – Hendrik Holthaus<br><small data-en="Ableton and Live are trademarks of Ableton AG. StageCase is not a product of Ableton.">Ableton und Live sind Marken der Ableton AG. StageCase ist kein Produkt von Ableton.</small></span><span><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="https://www.youtube.com/@StageCaseApp" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/stagecaseapp/" target="_blank" rel="noopener">Instagram</a></span></footer>
 <div id="fog" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="heads" aria-hidden="true">
