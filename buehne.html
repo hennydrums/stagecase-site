@@ -47,6 +47,12 @@
   .card { position: relative; display: flex; flex-direction: column; padding: 28px 28px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); text-decoration: none; overflow: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; }
   .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; background: radial-gradient(120% 100% at 0% 0%, var(--c-soft), transparent 70%); pointer-events: none; }
   .card.sc { --c: var(--sc); --c-soft: rgba(52,199,89,.16); } .card.go { --c: var(--go); --c-soft: rgba(10,132,255,.18); }
+  /* StageCase Player: dritte Karte unter den beiden, ueber die ganze Breite; noch ohne eigene Seite (kein Link) */
+  .card.pl { --c: #bf5af2; --c-soft: rgba(191,90,242,.17); grid-column: 1 / -1; } .card.pl h2 i { color: #bf5af2; }
+  .card.pl ul { columns: 2; column-gap: 28px; } .card.pl li { break-inside: avoid; }
+  @media (max-width: 820px) { .card.pl ul { columns: 1; } }
+  .card.pl .go-btn { background: none; color: var(--c); border: 1px solid var(--c); }
+  .card.pl:hover { transform: none; }
   .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 24px 60px -24px var(--c); }
   .card .top { position: relative; display: flex; align-items: center; gap: 14px; }
   .card .top svg { width: 58px; height: 58px; flex: none; }
@@ -223,6 +229,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="m-sc" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#34c759" stroke-width="44" stroke-linecap="round"/><path d="M256 256 V154 A102 102 0 1 1 154 256 Z" fill="#ff9f0a"/></symbol>
+  <symbol id="m-pl" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#bf5af2" stroke-width="44" stroke-linecap="round"/><rect x="164" y="182" width="184" height="148" rx="24" fill="#ff9f0a"/><path d="M236 222 L294 256 L236 290 Z" fill="#0b0b0d" stroke="#0b0b0d" stroke-width="14" stroke-linejoin="round"/></symbol>
   <symbol id="m-go" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#0a84ff" stroke-width="44" stroke-linecap="round"/><path d="M212 178 L344 256 L212 334 Z" fill="#ff9f0a" stroke="#ff9f0a" stroke-width="28" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -265,6 +272,19 @@
       </ul>
       <div class="foot"><span class="price" data-en="from &lt;b&gt;49 €&lt;/b&gt; · coming soon">ab <b>49 €</b> · bald verfügbar</span><span class="go-btn" data-en="To StageCase Go &lt;span&gt;→&lt;/span&gt;">Zu StageCase Go <span>→</span></span></div>
     </a>
+    <div class="card pl" id="pl">
+      <div class="top"><svg><use href="#m-pl"/></svg><div><span class="tag" data-en="iPad app">iPad-App</span><h2>Stage<b>Case</b><i>Player</i></h2></div></div>
+      <p class="for" data-en="Plays your StageCase packs on its own on the iPad – no Mac on stage.">Spielt eure StageCase-Pakete allein auf dem iPad – ohne Mac auf der Bühne.</p>
+      <ul>
+        <li data-en="Setlists and click, the whole show">Setlisten und Click, die ganze Show</li>
+        <li data-en="Stems per song, mixable">Stems je Song, mischbar</li>
+        <li data-en="Chords and lyrics that follow the song">Akkorde und Texte, die dem Song folgen</li>
+        <li data-en="Presets per song – devices switch along">Presets je Song – Geräte schalten mit</li>
+        <li data-en="Edit on the iPad, send changes back to StageCase">Auf dem iPad ändern, Änderungen zurück an StageCase</li>
+        <li data-en="Works with StageCase and StageCase Go">Arbeitet mit StageCase und StageCase Go</li>
+      </ul>
+      <div class="foot"><span class="price" data-en="&lt;b&gt;free&lt;/b&gt; · in testing"><b>kostenlos</b> · in Erprobung</span><span class="go-btn" data-en="Soon in the App Store">Bald im App Store</span></div>
+    </div>
   </div>
   <p class="hint" data-en="Not sure? &lt;b&gt;If your songs already live in an Ableton set&lt;/b&gt;, take StageCase. Otherwise start with Go.">Unsicher? <b>Liegen eure Songs schon als Ableton-Set vor</b>, nehmt StageCase. Sonst fangt mit Go an.</p>
 
