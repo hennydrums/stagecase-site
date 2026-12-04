@@ -124,6 +124,7 @@
   .first .tile b em { font-style: normal; color: #ff9f0a; } .first .tile b i { font-style: normal; color: var(--c); margin-left: 5px; }
   .first .tile > span:not([class]) strong { color: var(--fg); font-weight: 800; }
   .first .tile .pr { color: var(--faint); font-size: 12px; margin-top: 4px; }
+  .first .tile .x { color: var(--fg); font-weight: 800; font-size: 13px; margin-top: 6px; }
   .first .tile .pr strong { color: var(--fg); font-weight: 700; }
   .first .tile .chev { position: absolute; left: 50%; bottom: 5px; width: 10px; height: 10px; margin-left: -5px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint);
     transform: rotate(45deg); opacity: .5; transition: transform .3s, opacity .2s, border-color .2s; }
@@ -300,7 +301,8 @@
   const pair = (en, de) => [en, de];
   const PROD = [
     { id: 'sc', mark: 'm-sc', c: '#34c759', rgb: ['52,199,89', '255,159,10'], tag: pair('With Ableton Live', 'Mit Ableton Live'), name: 'Stage<em>Case</em>', href: 'live/',
-      d: pair('Backing tracks, arrangement, live looping – from your Live set, <strong>no Max for Live</strong>.', 'Backing Tracks, Arrangement, Live-Looping – aus deinem Live-Set, <strong>ohne Max for Live</strong>.'),
+      d: pair('Backing tracks, arrangement, live looping – from your Live set.', 'Backing Tracks, Arrangement, Live-Looping – aus deinem Live-Set.'),
+      x: pair('✓ No Max for Live', '✓ Ohne Max for Live'),
       pr: pair('from <strong>59 €</strong> · 14 days free', 'ab <strong>59 €</strong> · 14 Tage kostenlos'),
       menu: [
         { id: 'buehne', ic: '🎤', c: '#ff9f0a', t: pair('On stage', 'Auf der Bühne'), d: pair('Arrangement, clips, loopers and lead sheet', 'Arrangement, Clips, Looper und Lead Sheet'),
@@ -396,7 +398,7 @@
   function renderL1(animate) {
     const c = cols(3, 3); $('L1').style.setProperty('--cols', c);
     $('L1').innerHTML = PROD.map((p, i) => `<button type="button" class="tile${prod === p ? ' sel' : ''}" data-i="${i}" style="--c:${p.c};${fly(i, 3, c)}" aria-expanded="${prod === p}">
-      <span class="ic"><svg><use href="#${p.mark}"/></svg></span><span class="tag">${esc(L(p.tag))}</span><b>${p.name}</b><span>${L(p.d)}</span><span class="pr">${L(p.pr)}</span><i class="chev"></i></button>`).join('');
+      <span class="ic"><svg><use href="#${p.mark}"/></svg></span><span class="tag">${esc(L(p.tag))}</span><b>${p.name}</b><span>${L(p.d)}</span>${p.x ? `<span class="x">${L(p.x)}</span>` : ''}<span class="pr">${L(p.pr)}</span><i class="chev"></i></button>`).join('');
     $('L1').classList.toggle('picked', !!prod);
     if (animate) land($('L1')); else { $('L1').classList.add('in'); for (const t of $('L1').children) t.classList.add('landed'); }
   }
