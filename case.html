@@ -25,6 +25,13 @@
   .lang button { background: rgba(11,11,13,.7); border: 1px solid var(--line); color: var(--dim); border-radius: 6px; padding: 3px 8px; font: 600 12px -apple-system, Helvetica, Arial; cursor: pointer; }
   .lang button.on { color: #0b0b0d; background: #ff9f0a; border-color: #ff9f0a; }
 
+  /* Home-Link oben links (Gegenstueck zur Sprache rechts): erscheint, sobald ein Produkt offen ist oder gescrollt wurde -- klappt alles zu, nach oben */
+  .homebtn { position: fixed; top: 12px; left: 14px; z-index: 20; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 8px; border-radius: 8px;
+    background: rgba(11,11,13,.75); border: 1px solid var(--line); color: var(--dim); text-decoration: none; font: 700 12.5px -apple-system, Helvetica, Arial;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .3s, transform .3s, color .2s, border-color .2s; }
+  .homebtn svg { width: 18px; height: 18px; }
+  .homebtn.on { opacity: 1; transform: none; pointer-events: auto; }
+  .homebtn:hover { color: var(--fg); border-color: #6b6b74; }
   /* Schriftzug: erst mittig und gross wie das Startbild der App, dann oben */
   .brand { position: absolute; left: 50%; top: 46vh; width: min(70vw, 760px); transform: translate(-50%, -50%); z-index: 2;
     transition: top .7s cubic-bezier(.2,.8,.2,1), width .7s cubic-bezier(.2,.8,.2,1); }
@@ -172,6 +179,7 @@
 </head>
 <body>
 <h1 class="u-h1" data-en="The musical director for your band – with or without a DAW.">Der Musical Director für deine Band – mit oder ohne DAW.</h1>
+<a class="homebtn" id="home" href="case.html" aria-label="Start"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#m-sc"/></svg><span>Start</span></a>
 <span class="lang"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button></span>
 <div class="brand" id="brand">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 110" role="img" aria-label="StageCase">
@@ -355,8 +363,17 @@
     $('L1').classList.toggle('picked', !!prod);
     $('W3').classList.remove('open');
     if (prod) { $('W2').classList.add('open'); renderL2(true); bring($('W2')); } else $('W2').classList.remove('open');
-    tint(); setHash();
+    tint(); setHash(); homeBtn();
   }
+  function goHome() {   // alles zu, nach oben
+    prod = null; menu = null;
+    for (const t of $('L1').children) { t.classList.remove('sel'); t.setAttribute('aria-expanded', false); }
+    $('L1').classList.remove('picked'); $('W2').classList.remove('open'); $('W3').classList.remove('open');
+    tint(); setHash(); homeBtn(); scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const homeBtn = () => $('home').classList.toggle('on', !!prod || scrollY > 80);
+  addEventListener('scroll', homeBtn, { passive: true });
+  $('home').addEventListener('click', (e) => { e.preventDefault(); goHome(); });
   function pickMenu(m) {
     if (m.soon) return;
     menu = menu === m ? null : m;
@@ -385,7 +402,7 @@
   for (const t of $('L1').children) t.classList.remove('landed');
   $('L1').classList.remove('in');
   if (prod) { $('W2').classList.add('open'); renderL2(false); } if (menu) { $('W3').classList.add('open'); renderL3(false); }
-  tint();
+  tint(); homeBtn();
   setTimeout(() => { document.body.classList.add('home'); setTimeout(() => land($('L1')), 250); }, 900);
 
   // Klick aufs Logo: Einblenden + Ecken-Blitzen wiederholen, kurze Lightshow
