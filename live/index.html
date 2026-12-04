@@ -116,6 +116,14 @@
     .scrcam .screen { width: 55.56%; aspect-ratio: 3 / 4; container-type: normal; border-width: 5px; }
     .scrcam .screen .cap { display: none; }
   }
+  /* Einbettung in die Startseite (live/?embed=id): nur der Rundgang-Kasten, ohne Seite, Hintergrund, Schliessen und Bereichsleiste --
+     die Startseite zeigt ihn als Lage unter ihren Kacheln und passt die Hoehe des iframes an (postMessage sc-tour-h) */
+  html.embed, html.embed body { background: transparent !important; overflow: hidden !important; }
+  html.embed body > *:not(.stage) { display: none !important; }
+  html.embed .stage { position: static; display: block; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; pointer-events: auto; transition: none; }
+  html.embed .sbox { max-height: none; overflow: visible; transform: none; transition: none; box-shadow: inset 0 3px 0 var(--c); }
+  html.embed .close, html.embed .pages, html.embed .pgnav { display: none !important; }
+  html.embed .scrwrap { position: static; margin: 0; padding: 0; box-shadow: none; }
   .close { position: absolute; top: 12px; right: 14px; border: 0; background: none; color: var(--dim); font-size: 22px; cursor: pointer; z-index: 2; }
   .close:hover { color: var(--fg); }
   .ttl { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; } .ttl .ic { font-size: 28px; } .ttl h3 { margin: 0; font-size: 26px; }
@@ -1084,7 +1092,19 @@
     else en.target.classList.add('in');
     io.unobserve(en.target); } }, { threshold: .15 });
   io.observe($('tiles')); document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-  if (location.hash && location.hash.length > 1) { const i = P.findIndex((p) => p.id === location.hash.slice(1)); if (i >= 0) setTimeout(() => openStage(i), 600); }
+  // Einbettung (?embed=id): Rundgang sofort offen; Hoehe an die Startseite melden; dort gewaehlte Kachel kommt per postMessage
+  const emb = new URLSearchParams(location.search).get('embed');
+  if (emb !== null) {
+    document.documentElement.classList.add('embed');
+    const open = (id) => { const i = Math.max(0, P.findIndex((p) => p.id === id)); auto = true; $('stage').classList.add('open'); show(i, 0, false); };
+    open(emb);
+    const report = () => parent.postMessage({ scTourH: Math.ceil($('stage').querySelector('.sbox').getBoundingClientRect().height) + 2 }, '*');
+    new ResizeObserver(report).observe($('stage').querySelector('.sbox')); report();
+    addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data) return;
+      if (e.data.scTour) open(e.data.scTour);
+      if (e.data.scLang) { de = e.data.scLang === 'de'; texts(); if (cur >= 0) show(cur, step, true); } });
+  }
+  else if (location.hash && location.hash.length > 1) { const i = P.findIndex((p) => p.id === location.hash.slice(1)); if (i >= 0) setTimeout(() => openStage(i), 600); }
 })();
 </script>
 </body>

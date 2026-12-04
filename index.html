@@ -130,6 +130,8 @@
   .first .tile.sel .chev { transform: rotate(225deg) translate(-3px, -3px); opacity: 1; border-color: var(--c); }
   /* zweite Lage: Menue */
   .menu .tile { min-height: 96px; }
+  /* vierte Lage: der animierte Rundgang aus live/ (iframe, Hoehe meldet die eingebettete Seite) */
+  #tourF { display: block; width: 100%; height: 560px; border: 0; background: transparent; color-scheme: dark; transition: height .3s ease; }
   /* dritte Lage: Kacheln der Unterseite, etwas flacher */
   .leaf .tile { min-height: 84px; padding: 12px 16px 20px; } .leaf .tile b { font-size: 15px; margin-top: 6px; }
 
@@ -214,6 +216,11 @@
       <p class="lbl"><span id="lbl3"></span></p>
       <nav class="tiles leaf" id="L3"></nav>
     </div></div>
+    <div class="layer" id="W4"><div>
+      <div class="seam" aria-hidden="true"><span class="latch"></span></div>
+      <p class="lbl"><span id="lbl4"></span><a id="tourX" href="#"></a></p>
+      <iframe id="tourF" title="Rundgang"></iframe>
+    </div></div>
   </div>
 </main>
 <footer><span>© Casework Software – Hendrik Holthaus<br><small data-en="Ableton and Live are trademarks of Ableton AG. StageCase is not a product of Ableton.">Ableton und Live sind Marken der Ableton AG. StageCase ist kein Produkt von Ableton.</small></span><span><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="https://www.youtube.com/@StageCaseApp" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/stagecaseapp/" target="_blank" rel="noopener">Instagram</a></span></footer>
@@ -230,7 +237,7 @@
   // ------------------------------------------------------------ Daten
   // Kacheln der Unterseite live/ (aus live/index.html, Liste P + SOON) -- Klick oeffnet dort den Rundgang (live/#id)
   const LIVE = [{"id":"songs","ic":"☰","c":"#ff9f0a","t":["Arrangement","Arrangement"],"d":["Setlist, song editor and practice mode","Setlist, Song-Editor und Übungsmodus"]},{"id":"leadsheet","ic":"♪","c":"#ffd60a","t":["Lead Sheet","Lead Sheet"],"d":["Lyrics with chords, fretboard, notes and your own comments","Text mit Akkorden, Griffbrett, Noten und eigenen Kommentaren"]},{"id":"monitor","ic":"🎧","c":"#5e5ce6","t":["Monitor mixer","Monitor-Mixer"],"d":["Everyone sets their own in-ear mix – Soundcraft Ui, PreSonus StudioLive","Jeder stellt seinen In-Ear-Mix selbst – Soundcraft Ui, PreSonus StudioLive"],"badge":"neu"},{"id":"drums","ic":"<svg viewBox=\"0 0 64 64\" width=\"1em\" height=\"1em\" style=\"vertical-align:-.12em\" aria-hidden=\"true\"><path d=\"M14 18 L4 4 M50 18 L60 4\" stroke=\"#e8c9a0\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><ellipse cx=\"32\" cy=\"26\" rx=\"24\" ry=\"8\" fill=\"#e7e9ec\"/><path d=\"M8 26 V46 A24 8 0 0 0 56 46 V26 A24 8 0 0 1 8 26 Z\" fill=\"#ff375f\"/><path d=\"M8 30 L18 50 L28 32 L38 52 L48 32 L56 46\" fill=\"none\" stroke=\"#c9ced4\" stroke-width=\"2\"/><ellipse cx=\"32\" cy=\"26\" rx=\"24\" ry=\"8\" fill=\"none\" stroke=\"#9ea4ab\" stroke-width=\"2\"/></svg>","c":"#ff6482","t":["Devices","Geräte"],"d":["Drum kits and amp slots per song – Roland V-Drums, SPD-SX PRO, Kemper","Drum-Kits und Amp-Slots je Song – Roland V-Drums, SPD-SX PRO, Kemper"],"badge":"neu"},{"id":"lights","ic":"<svg viewBox=\"0 0 64 64\" width=\"1em\" height=\"1em\" style=\"vertical-align:-.12em\" aria-hidden=\"true\"><defs><linearGradient id=\"lb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe27a\" stop-opacity=\".95\"/><stop offset=\"1\" stop-color=\"#ffe27a\" stop-opacity=\"0\"/></linearGradient></defs><path d=\"M24 22 L8 60 H56 L40 22 Z\" fill=\"url(#lb)\"/><rect x=\"20\" y=\"8\" width=\"24\" height=\"16\" rx=\"4\" fill=\"#3a3a42\" stroke=\"#c9ced4\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"22\" r=\"6\" fill=\"#fff6c8\"/><path d=\"M14 16 H20 M44 16 H50\" stroke=\"#c9ced4\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>","c":"#ffd60a","t":["Lights","Lights"],"d":["Lightkey cues per section – they follow the song","Lightkey-Cues je Abschnitt – sie folgen dem Song"],"badge":"pre"},{"id":"midi","ic":"🎹","c":"#ff375f","t":["MIDI mapping","MIDI-Zuordnung"],"d":["Put the top bar on your controller","Die obere Leiste auf deinen Controller legen"]},{"id":"mixer","ic":"🎚","c":"#bf5af2","t":["Ableton mixer","Ableton-Mixer"],"d":["Faders, mute, guide tracks and presets","Fader, Stumm, Guide-Spuren und Presets"]},{"id":"mapping","ic":"<svg viewBox=\"0 0 64 64\" width=\"1em\" height=\"1em\" style=\"vertical-align:-.12em\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#2c2c33\" stroke=\"#c9ced4\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"16\" fill=\"#18181c\"/><circle cx=\"25\" cy=\"27\" r=\"3.2\" fill=\"#e7e9ec\"/><circle cx=\"39\" cy=\"27\" r=\"3.2\" fill=\"#e7e9ec\"/><circle cx=\"32\" cy=\"40\" r=\"3.2\" fill=\"#e7e9ec\"/><path d=\"M28 12 h8 v4 h-8 z\" fill=\"#c9ced4\"/></svg>","c":"#64d2ff","t":["Audio interface","Soundkarte"],"d":["Routing map, channel names and presets","Routing-Map, Kanalnamen und Presets"]},{"id":"clips","ic":"▦","c":"#0a84ff","t":["Clips","Clips"],"d":["Session View, MC6 Pro, recording range and setlist","Session-Ansicht, MC6 Pro, Aufnahme-Bereich und Setlist"]},{"id":"looper","ic":"◎","c":"#34c759","t":["Looper","Looper"],"d":["Loopers as rings – record, overdub, stop, fade","Looper als Ringe – aufnehmen, Overdub, stoppen, blenden"]},{"id":"help","ic":"❓","c":"#8e8e93","t":["Help","Hilfe"],"d":["Setup, every page, search","Einrichtung, alle Seiten, Suche"]},{"ic":"<svg viewBox=\"0 0 64 64\" width=\"1em\" height=\"1em\" style=\"vertical-align:-.12em\" aria-hidden=\"true\"><defs><linearGradient id=\"vg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#bf5af2\"/><stop offset=\".5\" stop-color=\"#0a84ff\"/><stop offset=\"1\" stop-color=\"#34c759\"/></linearGradient></defs><rect x=\"6\" y=\"12\" width=\"52\" height=\"34\" rx=\"5\" fill=\"#18181c\" stroke=\"#c9ced4\" stroke-width=\"2.5\"/><path d=\"M12 36 C18 22 22 22 26 30 S34 40 38 26 S48 18 52 30\" fill=\"none\" stroke=\"url(#vg)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M26 52 H38 M32 46 V52\" stroke=\"#c9ced4\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>","c":"#bf5af2","t":["Visuals","Visuals"],"d":["Videos and visuals on the projector, in time with the set","Videos und Visuals auf dem Beamer, im Takt mit dem Set"],"soon":1}];
-  const lv = (id) => { const p = LIVE.find((x) => x.id === id); return { ...p, href: 'live/#' + id }; };
+  const lv = (id) => { const p = LIVE.find((x) => x.id === id); return { ...p, tour: id }; };   // Klick: Rundgang darunter (live/?embed=id)
   const visuals = LIVE.find((x) => x.soon);
   const pair = (en, de) => [en, de];
   const PROD = [
@@ -309,17 +316,17 @@
   const statics = [...document.querySelectorAll('[data-en]')]; for (const e of statics) e.dataset.de = e.innerHTML;
 
   // ------------------------------------------------------------ Kacheln
-  let prod = null, menu = null;
+  let prod = null, menu = null, tour = null;
   // gleich viele je Zeile (wie fill() in der App), hoechstens max Spalten -- schmal weniger
   const cols = (n, max) => { const w = innerWidth; max = Math.min(max, w < 460 ? 1 : w < 760 ? 2 : w < 1000 ? 3 : 4); const rows = Math.ceil(n / max); return Math.ceil(n / rows); };
   const fly = (i, n, c) => { const col = i % c, side = col < (c - 1) / 2 ? -1 : col > (c - 1) / 2 ? 1 : 0;
     return `--fx:${side * (18 + 10 * Math.abs(col - (c - 1) / 2))}vw;--fy:${14 + 6 * Math.floor(i / c)}vh;--fr:${side * 6}deg;transition-delay:${0.05 + i * 0.06}s`; };
   function tileHtml(o, i, n, c, extra = '') {
-    const tag = o.href && !o.soon ? 'a' : 'button';
+    const tag = o.href && !o.soon && !o.tour ? 'a' : 'button';
     const attrs = tag === 'a' ? `href="${o.href}"${o.ext ? ' target="_blank" rel="noopener"' : ''}` : 'type="button"';
     const cls = 'tile' + (o.soon ? ' soon' : '') + (o.info ? ' info' : '');
     const bd = o.soon ? (de ? 'bald' : 'soon') : o.badge === 'neu' ? (de ? 'neu' : 'new') : o.badge === 'pre' ? 'preview' : o.bd || '';
-    return `<${tag} class="${cls}" ${attrs} data-i="${i}" style="--c:${o.c};${fly(i, n, c)}">${extra || `<span class="ic">${o.ic || ''}</span><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span>`}${bd ? `<em class="bd">${esc(bd)}</em>` : ''}${o.href && !o.soon ? `<em class="go">${o.ext ? '↗' : (de ? 'ansehen →' : 'open →')}</em>` : ''}</${tag}>`;
+    return `<${tag} class="${cls}" ${attrs} data-i="${i}" style="--c:${o.c};${fly(i, n, c)}">${extra || `<span class="ic">${o.ic || ''}</span><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span>`}${bd ? `<em class="bd">${esc(bd)}</em>` : ''}${o.tour && !o.soon ? `<em class="go">${de ? '▶ Rundgang' : '▶ Tour'}</em>` : o.href && !o.soon ? `<em class="go">${o.ext ? '↗' : (de ? 'ansehen →' : 'open →')}</em>` : ''}</${tag}>`;
   }
   function land(nav) {   // einfliegen lassen, danach Schubladen-Hover
     for (const t of nav.children) t.classList.remove('landed');
@@ -348,6 +355,7 @@
     const list = menu.tiles(), c = cols(list.length, 4); $('L3').style.setProperty('--cols', c);
     $('L3').innerHTML = list.map((o, i) => tileHtml(o, i, list.length, c)).join('');
     $('lbl3').textContent = L(menu.t);
+    if (tour) { for (const t of $('L3').children) t.classList.toggle('sel', list[+t.dataset.i].tour === tour); $('L3').classList.add('picked'); }
     if (animate) land($('L3')); else { $('L3').classList.add('in'); for (const t of $('L3').children) t.classList.add('landed'); }
   }
   const bring = (el) => setTimeout(() => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 20) scrollBy({ top: Math.min(r.bottom - innerHeight + 40, r.top - 60), behavior: 'smooth' }); }, 650);   // Lage ganz zeigen, ihre Oberkante bleibt sichtbar
@@ -356,27 +364,43 @@
     hs.forEach((h, i) => h.style.setProperty('--rgb', (prod ? prod.rgb : def)[i % 2]));
     if (prod) document.body.dataset.p = prod.id; else delete document.body.dataset.p;
   }
-  function setHash() { const h = prod ? '#' + prod.id + (menu ? '/' + menu.id : '') : ' '; history.replaceState(null, '', h === ' ' ? location.pathname : h); }
+  function setHash() { const h = prod ? '#' + prod.id + (menu ? '/' + menu.id + (tour ? '/' + tour : '') : '') : ' '; history.replaceState(null, '', h === ' ' ? location.pathname : h); }
   function pickProd(p) {
     if (prod === p) { prod = null; menu = null; } else { prod = p; menu = null; }
     for (const t of $('L1').children) { const sel = PROD[+t.dataset.i] === prod; t.classList.toggle('sel', sel); t.setAttribute('aria-expanded', sel); }
     $('L1').classList.toggle('picked', !!prod);
-    $('W3').classList.remove('open');
+    $('W3').classList.remove('open'); closeTour();
     if (prod) { $('W2').classList.add('open'); renderL2(true); bring($('W2')); } else $('W2').classList.remove('open');
     tint(); setHash(); homeBtn();
   }
   function goHome() {   // alles zu, nach oben
     prod = null; menu = null;
     for (const t of $('L1').children) { t.classList.remove('sel'); t.setAttribute('aria-expanded', false); }
-    $('L1').classList.remove('picked'); $('W2').classList.remove('open'); $('W3').classList.remove('open');
+    $('L1').classList.remove('picked'); $('W2').classList.remove('open'); $('W3').classList.remove('open'); closeTour();
     tint(); setHash(); homeBtn(); scrollTo({ top: 0, behavior: 'smooth' });
   }
   const homeBtn = () => $('home').classList.toggle('on', !!prod || scrollY > 80);
   addEventListener('scroll', homeBtn, { passive: true });
   $('home').addEventListener('click', (e) => { e.preventDefault(); goHome(); });
+  function closeTour() { tour = null; $('W4').classList.remove('open'); for (const t of $('L3').children) t.classList.remove('sel'); $('L3').classList.remove('picked'); }
+  function pickTour(id) {   // Rundgang unter den Kacheln oeffnen / wechseln / zuklappen
+    if (tour === id) { closeTour(); setHash(); return; }
+    tour = id;
+    const list = menu.tiles();
+    for (const t of $('L3').children) t.classList.toggle('sel', list[+t.dataset.i].tour === tour);
+    $('L3').classList.add('picked');
+    const p = LIVE.find((x) => x.id === id); $('lbl4').textContent = (de ? 'Rundgang · ' : 'Tour · ') + L(p.t);
+    $('tourX').textContent = de ? 'schließen ✕' : 'close ✕';
+    const f = $('tourF');
+    if (!f.getAttribute('src')) f.src = 'live/?embed=' + id; else f.contentWindow.postMessage({ scTour: id }, location.origin);
+    $('W4').classList.add('open'); bring($('W4')); setHash();
+  }
+  addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.scTourH) $('tourF').style.height = e.data.scTourH + 'px'; });
+  $('tourX').addEventListener('click', (e) => { e.preventDefault(); closeTour(); setHash(); });
+  $('L3').addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t || !menu) return; const o = menu.tiles()[+t.dataset.i]; if (o && o.tour) { e.preventDefault(); pickTour(o.tour); } });
   function pickMenu(m) {
     if (m.soon) return;
-    menu = menu === m ? null : m;
+    menu = menu === m ? null : m; closeTour();
     for (const t of $('L2').children) t.classList.toggle('sel', prod.menu[+t.dataset.i] === menu);
     $('L2').classList.toggle('picked', !!menu);
     if (menu) { $('W3').classList.add('open'); renderL3(true); bring($('W3')); } else $('W3').classList.remove('open');
@@ -393,15 +417,15 @@
     for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', (b.dataset.l === 'de') === de);
     renderL1(false); renderL2(false); renderL3(false);
   }
-  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { de = b.dataset.l === 'de'; try { localStorage.setItem('sc-lang', b.dataset.l); } catch (_) {} texts(); });
+  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { de = b.dataset.l === 'de'; try { localStorage.setItem('sc-lang', b.dataset.l); } catch (_) {} texts(); if (tour) { const t = tour; tour = null; pickTour(t); } const f = $('tourF'); if (f.getAttribute('src')) f.contentWindow.postMessage({ scLang: b.dataset.l }, location.origin); });
   let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; renderL1(false); renderL2(false); renderL3(false); } });
 
   // ------------------------------------------------------------ Start: Logo mittig, dann nach oben, Kacheln fliegen ein
-  { const [pid, mid] = location.hash.slice(1).split('/'); prod = PROD.find((p) => p.id === pid) || null; menu = prod && prod.menu.find((m) => m.id === mid) || null; }
+  let tid0; { const [pid, mid, tid] = location.hash.slice(1).split('/'); prod = PROD.find((p) => p.id === pid) || null; menu = prod && prod.menu.find((m) => m.id === mid) || null; tid0 = menu && menu.tiles().some((o) => o.tour === tid) ? tid : null; }
   texts();
   for (const t of $('L1').children) t.classList.remove('landed');
   $('L1').classList.remove('in');
-  if (prod) { $('W2').classList.add('open'); renderL2(false); } if (menu) { $('W3').classList.add('open'); renderL3(false); }
+  if (prod) { $('W2').classList.add('open'); renderL2(false); } if (menu) { $('W3').classList.add('open'); renderL3(false); } if (tid0) pickTour(tid0);
   tint(); homeBtn();
   setTimeout(() => { document.body.classList.add('home'); setTimeout(() => land($('L1')), 250); }, 900);
 
