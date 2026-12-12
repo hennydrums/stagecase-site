@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StageCase Player – Hilfe und Kontakt</title>
+<style>
+  :root { color-scheme: dark; --paper: #0b0b0d; --line: #2a2a2f; --ink: #f2f2f2; --ink-soft: #b4b4bc; --accent: #bf5af2; }
+  * { box-sizing: border-box; }
+  html, body { background: var(--paper); color: var(--ink); margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.65; padding: 0 20px; max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 28px 0 4px; letter-spacing: -.015em; }
+  h2 { font-size: 17px; margin: 34px 0 8px; color: var(--accent); }
+  p, li { color: var(--ink-soft); } p { margin: 0 0 10px; } b { color: var(--ink); }
+  a { color: var(--accent); } a:hover { color: #fff; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin: 32px 0 0; font-size: 14px; }
+  .lang button { background: none; border: 1px solid var(--line); color: var(--ink-soft); border-radius: 6px; padding: 3px 8px; font: 600 12px inherit; cursor: pointer; }
+  .lang button.on { color: var(--ink); border-color: #6b6b74; }
+  footer { margin: 48px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  [data-lang] { display: none; } html[lang="de"] [data-lang="de"], html[lang="en"] [data-lang="en"] { display: block; }
+</style>
+</head>
+<body>
+<div class="head"><a href="/">← StageCase</a><span class="lang"><button type="button" data-set="de">DE</button> <button type="button" data-set="en">EN</button></span></div>
+
+<div data-lang="de">
+  <h1>StageCase Player</h1>
+  <p>Der StageCase Player spielt deine Show auf dem iPad ab: Click mit Ansagen, Stems, Akkorde und Texte. Die Songs bereitest du am Mac in StageCase oder StageCase Go vor.</p>
+  <h2>Songs aufs iPad bringen</h2>
+  <p>Exportiere in StageCase am Mac unter <b>Datenaustausch › Senden</b> ein Paket. Du bekommst zwei Dateien: eine mit der Endung <b>.scpack</b> und eine mit <b>.scmedia</b> für die Audiodateien. Lege beide in die Dateien-App oder schick sie per AirDrop ans iPad und öffne sie mit dem StageCase Player.</p>
+  <h2>Änderungen zurückschicken</h2>
+  <p>Änderst du Akkorde, Texte oder Kits auf dem iPad, tippe in den Setlisten auf <b>⇡ StageCase</b>. Der Player baut ein Paket, das du in StageCase unter <b>Datenaustausch › Empfangen</b> übernimmst.</p>
+  <h2>Hilfe in der App</h2>
+  <p>Jede Seite hat oben links eine Taste <b>? Hilfe</b>. Dort steht alles zu Click, Mixer, Ausgängen, Geräten und In-Ear-Mixen.</p>
+  <h2>Kontakt</h2>
+  <p>Fragen, Fehler oder Wünsche schickst du an <a href="mailto:info@casework-software.com">info@casework-software.com</a>. Schreib am besten die Version des Players dazu. Sie steht oben rechts auf der Startseite.</p>
+</div>
+
+<div data-lang="en">
+  <h1>StageCase Player</h1>
+  <p>StageCase Player plays your show on the iPad: click with spoken cues, stems, chords and lyrics. You prepare the songs on the Mac in StageCase or StageCase Go.</p>
+  <h2>Getting songs onto the iPad</h2>
+  <p>In StageCase on the Mac, export a pack under <b>Datenaustausch › Senden</b>. You get two files: one ending in <b>.scpack</b> and one ending in <b>.scmedia</b> with the audio. Put both into the Files app or AirDrop them to the iPad, then open them with StageCase Player.</p>
+  <h2>Sending changes back</h2>
+  <p>If you change chords, lyrics or kits on the iPad, tap <b>⇡ StageCase</b> on the setlists page. The Player builds a pack that you apply in StageCase under <b>Datenaustausch › Empfangen</b>.</p>
+  <h2>Help in the app</h2>
+  <p>Every page has a <b>? Hilfe</b> button at the top left. It explains click, mixer, outputs, devices and in-ear mixes.</p>
+  <h2>Contact</h2>
+  <p>Send questions, bugs or wishes to <a href="mailto:info@casework-software.com">info@casework-software.com</a>. Please include the Player version, shown at the top right of the start page.</p>
+</div>
+
+<footer>© Casework Software – Hendrik Holthaus · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<script>
+  const set = (l) => { document.documentElement.lang = l; document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.set === l)); try { localStorage.setItem('sc-lang', l); } catch (_) {} };
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
+  let l = 'de'; try { l = localStorage.getItem('sc-lang') || ((navigator.language || '').startsWith('de') ? 'de' : 'en'); } catch (_) {}
+  set(l === 'en' ? 'en' : 'de');
+</script>
+</body>
+</html>
