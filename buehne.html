@@ -51,7 +51,7 @@
   .card.pl { --c: #bf5af2; --c-soft: rgba(191,90,242,.17); grid-column: 1 / -1; } .card.pl h2 i { color: #bf5af2; }
   .card.pl ul { columns: 2; column-gap: 28px; } .card.pl li { break-inside: avoid; }
   @media (max-width: 820px) { .card.pl ul { columns: 1; } }
-  .card.pl .go-btn { background: var(--c); color: #fff; text-decoration: none; } .card.pl .go-btn:hover span { transform: translateX(4px); }
+  .card.pl .store { display: inline-block; line-height: 0; } .card.pl .store img { height: 50px; width: auto; }   /* offizielles Apple-Abzeichen (Marketing Tools), unveraendert, mind. 40 px hoch */
   .card.pl:hover { transform: none; }
   .card .for strong, .card li strong { color: var(--fg); font-weight: 800; }   /* Kernaussage hervorheben (ohne Max for Live / ohne Ableton Live) */
   .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 24px 60px -24px var(--c); }
@@ -290,7 +290,7 @@
         <li data-en="Edit on the iPad, send changes back to StageCase">Auf dem iPad ändern, Änderungen zurück an StageCase</li>
         <li data-en="Works with StageCase and StageCase Go">Arbeitet mit StageCase und StageCase Go</li>
       </ul>
-      <div class="foot"><span class="price" data-en="&lt;b&gt;free&lt;/b&gt; on the App Store"><b>kostenlos</b> im App Store</span><a class="go-btn" href="https://apps.apple.com/app/id6840554576" target="_blank" rel="noopener" data-en="Get it on the App Store &lt;span&gt;↗&lt;/span&gt;">Im App Store laden <span>↗</span></a></div>
+      <div class="foot"><span class="price" data-en="&lt;b&gt;free&lt;/b&gt; on the App Store"><b>kostenlos</b> im App Store</span><a class="store" href="https://apps.apple.com/app/id6840554576" target="_blank" rel="noopener" aria-label="App Store" data-en="&lt;img src=&quot;img/appstore-en-us.svg&quot; alt=&quot;Download on the App Store&quot; width=&quot;150&quot; height=&quot;50&quot;&gt;"><img src="img/appstore-de-de.svg" alt="Laden im App Store" width="150" height="50"></a></div>
     </div>
   </div>
   <p class="hint" data-en="Not sure? &lt;b&gt;If your songs already live in an Ableton set&lt;/b&gt;, take StageCase. Otherwise start with Go.">Unsicher? <b>Liegen eure Songs schon als Ableton-Set vor</b>, nehmt StageCase. Sonst fangt mit Go an.</p>
