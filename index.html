@@ -106,6 +106,7 @@
   .tiles.picked .tile.landed:not(.sel):not(:hover) { opacity: .5; }
   .tile .ic { height: 26px; display: flex; align-items: center; font-size: 20px; line-height: 1; opacity: .9; }
   .tile .ic svg { width: 24px; height: 24px; }
+  .tile .storeb { display: block; line-height: 0; margin: 4px 0 6px; } .tile .storeb img { height: 44px; width: auto; }   /* offizielles Apple-Abzeichen, unveraendert */
   .tile b { font-size: 16px; font-weight: 650; margin-top: 10px; letter-spacing: -.01em; }
   .tile > span:not([class]) { color: var(--dim); font-size: 12.5px; line-height: 1.4; }
   .tile .bd { position: absolute; top: 12px; right: 14px; font-size: 10px; font-style: normal; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c);
@@ -365,7 +366,7 @@
             { ic: '📦', c: '#34c759', t: pair('Export a pack', 'Paket exportieren'), d: pair('From StageCase or StageCase Go', 'Aus StageCase oder StageCase Go'), info: 1 },
             { ic: '✎', c: '#ffd60a', t: pair('Edit on the iPad', 'Auf dem iPad ändern'), d: pair('Chords, lyrics, devices', 'Akkorde, Texte, Geräte'), info: 1 },
             { ic: '↩', c: '#0a84ff', t: pair('Send back', 'Zurückschicken'), d: pair('Changes return to StageCase as a pack', 'Änderungen gehen als Paket zurück'), info: 1 }] },
-        { id: 'store', ic: '', c: '#bf5af2', t: pair('App Store', 'App Store'), d: pair('Free download for iPad', 'Kostenlos laden fürs iPad'), href: 'https://apps.apple.com/app/id6840554576', ext: 1 },
+        { id: 'store', ic: '', c: '#bf5af2', t: pair('App Store', 'App Store'), d: pair('Free for iPad', 'Kostenlos fürs iPad'), href: 'https://apps.apple.com/app/id6840554576', ext: 1, store: 1 },
       ] },
   ];
 
@@ -388,7 +389,7 @@
     const attrs = tag === 'a' ? `href="${o.href}"${o.ext ? ' target="_blank" rel="noopener"' : ''}` : 'type="button"';
     const cls = 'tile' + (o.soon ? ' soon' : '') + (o.info ? ' info' : '');
     const bd = o.soon ? (de ? 'bald' : 'soon') : o.badge === 'neu' ? (de ? 'neu' : 'new') : o.badge === 'pre' ? 'preview' : o.bd || '';
-    return `<${tag} class="${cls}" ${attrs} data-i="${i}" style="--c:${o.c};${fly(i, n, c)}">${extra || `<span class="ic">${o.ic || ''}</span><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span>`}${bd ? `<em class="bd">${esc(bd)}</em>` : ''}${o.tour && !o.soon ? `<em class="go">${de ? '▶ Rundgang' : '▶ Tour'}</em>` : o.href && !o.soon ? `<em class="go">${o.ext ? '↗' : (de ? 'ansehen →' : 'open →')}</em>` : ''}</${tag}>`;
+    return `<${tag} class="${cls}" ${attrs} data-i="${i}" style="--c:${o.c};${fly(i, n, c)}">${extra || (o.store ? `<span class="storeb"><img src="img/appstore-${de ? 'de-de' : 'en-us'}.svg" alt="${de ? 'Laden im App Store' : 'Download on the App Store'}" width="120" height="40"></span><span>${esc(L(o.d))}</span>` : `<span class="ic">${o.ic || ''}</span><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span>`)}${bd ? `<em class="bd">${esc(bd)}</em>` : ''}${o.tour && !o.soon ? `<em class="go">${de ? '▶ Rundgang' : '▶ Tour'}</em>` : o.href && !o.soon ? `<em class="go">${o.ext ? '↗' : (de ? 'ansehen →' : 'open →')}</em>` : ''}</${tag}>`;
   }
   function land(nav) {   // einfliegen lassen, danach Schubladen-Hover
     for (const t of nav.children) t.classList.remove('landed');
