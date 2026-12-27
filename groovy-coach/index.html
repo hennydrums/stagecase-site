@@ -27,7 +27,10 @@
   .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 26px 0 0; }
   .icon { width: 84px; height: 84px; border-radius: 19px; display: block; }
   .lead { font-size: 20px; color: var(--dim); max-width: 32em; }
-  .store { display: inline-block; margin: 12px 0 0; border-radius: 9px; } .store img { display: block; width: 168px; height: auto; }
+  .get { display: flex; gap: 12px; align-items: stretch; margin: 22px 0 0; }
+  .store { display: block; flex: none; border-radius: 9px; } .store img { display: block; width: 168px; height: auto; }
+  .coffee { display: inline-flex; gap: 9px; align-items: center; min-height: 56px; padding: 0 14px; border: 1px solid #45454d; border-radius: 9px; color: var(--fg); font-size: 15px; font-weight: 650; line-height: 1.25; text-decoration: none; } .coffee:hover { border-color: var(--dim); }
+  .hint { display: block; max-width: 30em; margin: 12px 0 8px; padding: 11px 20px 12px; background: linear-gradient(#3b3b44, #27272d); border-radius: 16px; box-shadow: inset 0 1px 0 #6d6d79, inset 0 0 0 1px #45454f, 0 6px 0 #a47f0e, 0 7px 0 1px #050506, 0 18px 34px rgb(255 204 26 / .13); color: #d2d2d9; font-size: 16px; line-height: 1.45; text-decoration: none; transition: transform .12s, box-shadow .12s; } .hint:hover { background: linear-gradient(#44444e, #2d2d34); } .hint:active { transform: translateY(4px); box-shadow: inset 0 1px 0 #6d6d79, inset 0 0 0 1px #45454f, 0 2px 0 #a47f0e, 0 3px 0 1px #050506; } .hint small { display: block; color: var(--y); font-size: 13px; font-weight: 600; line-height: 1.4; } .hint b { display: block; color: #fff; font-size: 18px; } .hint span { color: var(--y); font-weight: 650; white-space: nowrap; }
   .phone { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; border-radius: 44px; border: 7px solid #050506; outline: 1px solid #45454d; }
   .grid { display: grid; gap: 7px; margin: 64px 0 0; }
   .row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 7px; }
@@ -56,8 +59,9 @@
       <img class="icon" src="icon-512.png" alt="Groovy Coach" width="84" height="84">
       <h1 data-en="Learn grooves,&lt;br&gt;hit by hit">Lerne Grooves,<br>Schlag für Schlag</h1>
       <p class="lead" data-en="Connect your e-drums or play right on the screen. Groovy Coach waits for the right hit, measures your timing and turns your ideas into notes.">Schließ dein E-Drum an oder spiel direkt am Bildschirm. Groovy Coach wartet auf den richtigen Schlag, misst dein Timing und macht aus deinen Ideen Noten.</p>
-      <a class="store" href="https://apps.apple.com/app/id6851546681" data-en="&lt;img src=&quot;/img/appstore-en-us.svg&quot; alt=&quot;Download on the App Store&quot; width=&quot;168&quot; height=&quot;56&quot;&gt;"><img src="/img/appstore-de-de.svg" alt="Laden im App Store" width="168" height="56"></a>
+      <div class="get"><a class="store" href="https://apps.apple.com/app/id6851546681" data-en="&lt;img src=&quot;/img/appstore-en-us.svg&quot; alt=&quot;Download on the App Store&quot; width=&quot;168&quot; height=&quot;56&quot;&gt;"><img src="/img/appstore-de-de.svg" alt="Laden im App Store" width="168" height="56"></a><a class="coffee" href="https://buymeacoffee.com/hennydrums" target="_blank" rel="noopener"><span aria-hidden="true">☕</span><span data-en="Buy me a coffee">Spendier mir einen Kaffee</span></a></div>
       <p style="margin-top:14px;color:var(--dim)" data-en="Free, no account needed. For iPhone and iPad with iOS 18 or later. The app is in German for now.">Kostenlos und ohne Konto. Für iPhone und iPad ab iOS 18.</p>
+      <a class="hint" href="/" data-en="&lt;b&gt;Playing in a band?&lt;/b&gt;&lt;small&gt;Our other software&lt;/small&gt; StageCase brings setlist, click and in‑ear mix to the stage. &lt;span&gt;Take a look →&lt;/span&gt;"><b>Du spielst in einer Band?</b><small>Unsere weiteren Programme</small> StageCase bringt Setliste, Click und In‑Ear‑Mix auf die Bühne. <span>Ansehen →</span></a>
     </div>
     <img class="phone" src="img/phone-wait2.jpg" width="720" height="1565" data-en-alt="Wait mode: the app shows the notes and asks for the snare" alt="Modus Warten: Die App zeigt die Noten und fragt nach der Snare">
   </div>
