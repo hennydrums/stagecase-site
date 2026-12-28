@@ -25,6 +25,7 @@
   .item p, .item li { color: var(--dim); max-width: 34em; } .item .name { color: var(--y); font-weight: 650; margin-bottom: 18px; }
   ul { margin: 0 0 18px; padding-left: 20px; } li { margin-bottom: 6px; } li b { color: var(--fg); }
   .item .band { border-left: 4px solid var(--y); padding-left: 16px; margin: 0 0 20px; } .band b { color: var(--fg); }
+  .photo { display: block; width: 100%; height: auto; border-radius: 14px; } .item .cap { max-width: none; margin: 26px 0 12px; text-align: center; color: var(--fg); font-weight: 650; }
   .buy { display: inline-block; background: var(--y); color: #111; font-weight: 750; text-decoration: none; border-radius: 9px; padding: 14px 20px; margin-top: 4px; } .buy:hover { background: #ffd84d; }
   svg { display: block; width: 100%; height: auto; } #pads { max-width: 420px; margin: 0 auto; } svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 650; }
   footer { border-top: 1px solid var(--line); padding: 22px 0 44px; color: var(--dim); font-size: 14px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; } footer a { color: var(--dim); margin-right: 16px; }
@@ -72,11 +73,15 @@
         <li data-en="&lt;b&gt;Set up in the app:&lt;/b&gt; open “MIDI Remote”, pick a function, then press a pad or turn a knob."><b>Einrichten in der App:</b> „MIDI-Fernsteuerung“ öffnen, Funktion wählen, Pad drücken oder Regler drehen.</li>
         <li data-en="&lt;b&gt;Works with the hub:&lt;/b&gt; the USB cable is included and fits the second USB-A port."><b>Passt an den Hub:</b> Das USB-Kabel liegt bei und kommt in die zweite USB-A-Buchse.</li>
       </ul>
-      <p data-en="If a pad sends the same note as one of your drums, the app tells you. In that case, set the pads on the LPD8 to “Program Change”.">Sendet ein Pad dieselbe Note wie eine deiner Trommeln, weist dich die App darauf hin. Stell die Pads am LPD8 dann auf „Program Change“ um.</p>
+      <p data-en="If a pad sends the same note as one of your drums, the app tells you. In that case, press “PROG CHNG” on the LPD8.">Sendet ein Pad dieselbe Note wie eine deiner Trommeln, weist dich die App darauf hin. Drück am LPD8 dann auf „PROG CHNG“.</p>
       <p class="band" data-en="&lt;b&gt;Perfect for looping:&lt;/b&gt; &lt;a href=&quot;/live/&quot;&gt;StageCase for Ableton Live&lt;/a&gt; is already set up for the LPD8. Use it to control your loopers live on stage."><b>Perfekt zum Loopen:</b> In <a href="/live/">StageCase für Ableton Live</a> ist der LPD8 schon vorbereitet. Damit steuerst du deine Looper live auf der Bühne.</p>
       <a class="buy" href="https://www.thomann.de/de/akai_professional_lpd8_mkii.htm" target="_blank" rel="noopener" data-en="View at Thomann">Bei Thomann ansehen</a>
     </div>
+    <div>
+      <img class="photo" loading="lazy" src="img/lpd8.jpg" width="1120" height="316" data-en-alt="My Akai LPD8 with eight red-lit pads and eight knobs" alt="Mein Akai LPD8 mit acht rot beleuchteten Pads und acht Reglern">
+      <p class="cap" data-en="An example layout">So kannst du ihn belegen</p>
     <svg viewBox="0 0 360 372" role="img" aria-labelledby="t2" id="pads"><title id="t2" data-en="Example layout: pads for start, click, voice, playback and tempo, knobs for the volumes and the tempo">Beispiel für die Belegung: Pads für Start, Click, Stimme, Playback und Tempo, Regler für die Lautstärken und das Tempo</title></svg>
+    </div>
   </section>
 
   <footer><span>© Casework Software – Hendrik Holthaus</span><span><a href="/impressum.html" data-en="Legal notice">Impressum</a><a href="/datenschutz.html" data-en="Website privacy">Datenschutz Website</a></span><span style="flex-basis:100%;font-size:12px" data-en="Product names and trademarks belong to their owners. Drawings are simplified.">Produktnamen und Marken gehören ihren Inhabern. Zeichnungen vereinfacht.</span></footer>
@@ -91,11 +96,11 @@
   pads.forEach((t, i) => { const x = 16 + (i % 4) * 83, y = 16 + Math.floor(i / 4) * 83; s += `<rect x="${x}" y="${y}" width="77" height="77" rx="8" fill="${t ? '#ffcc1a' : '#2b2b31'}"/>` + (t ? label(t, x + 38.5, y + 44, '#111', 15) : ''); });
   knobs.forEach((t, i) => { const x = 54.5 + (i % 4) * 83, y = 220 + Math.floor(i / 4) * 84; s += `<circle cx="${x}" cy="${y}" r="21" fill="#2b2b31" stroke="${t ? '#ffcc1a' : '#45454d'}" stroke-width="3"/><path d="M${x} ${y - 5}V${y - 16}" stroke="${t ? '#ffcc1a' : '#6b6b74'}" stroke-width="3" stroke-linecap="round"/>` + (t ? label(t, x, y + 41, '#f4f4f5', 15) : ''); });
   document.getElementById('pads').insertAdjacentHTML('beforeend', s);
-  const els = [...document.querySelectorAll('[data-en]')]; for (const e of els) e.dataset.de = e.innerHTML;
+  const els = [...document.querySelectorAll('[data-en]')]; for (const e of els) e.dataset.de = e.innerHTML; const alts = [...document.querySelectorAll('[data-en-alt]')]; for (const e of alts) e.dataset.deAlt = e.alt;
   let de = true; try { de = (localStorage.getItem('sc-lang') || ((navigator.language || 'de').startsWith('de') ? 'de' : 'en')) === 'de'; } catch (_) {}
   const show = () => {
     document.documentElement.lang = de ? 'de' : 'en'; document.title = de ? 'Zubehör für Groovy Coach' : 'Gear for Groovy Coach';
-    for (const e of els) e.innerHTML = de ? e.dataset.de : e.dataset.en;
+    for (const e of els) e.innerHTML = de ? e.dataset.de : e.dataset.en; for (const e of alts) e.alt = de ? e.dataset.deAlt : e.dataset.enAlt;
     for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', (b.dataset.l === 'de') === de);
   };
   for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { de = b.dataset.l === 'de'; try { localStorage.setItem('sc-lang', b.dataset.l); } catch (_) {} show(); });
