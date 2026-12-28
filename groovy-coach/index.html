@@ -36,6 +36,7 @@
   .row { display: grid; grid-template-columns: repeat(16, 1fr); gap: 7px; }
   .row i { height: 26px; border-radius: 6px; background: #1b1b20; } .row i:nth-child(4n+1) { background: #26262c; }
   .row i.n { background: #cfa31b; } .row i.a { background: var(--y); } .row i.g { background: #6b571a; } .row i.on { background: #3ddc84; }
+  .gear { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; margin: 44px 0 0; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; color: var(--dim); text-decoration: none; } .gear:hover { border-color: #6b6b74; } .gear img { display: block; width: 100%; height: auto; border-radius: 10px; } .gear b { display: block; color: var(--fg); font-size: 19px; } .gear u { color: var(--y); font-weight: 650; text-decoration: none; white-space: nowrap; }
   .band { padding: 92px 0; } .yellow { background: var(--y); color: #111; } .yellow p { color: #2c2606; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } .split.r > :first-child { order: 2; }
   .split p { font-size: 18px; max-width: 30em; } .dim p, .dim dd { color: var(--dim); }
@@ -48,7 +49,7 @@
   .sc p { margin: 0; color: var(--dim); max-width: 38em; } .sc b { color: var(--fg); }
   footer { border-top: 1px solid var(--line); padding: 22px 0 44px; color: var(--dim); font-size: 14px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   footer a { color: var(--dim); margin-right: 16px; }
-  @media (max-width: 800px) { .hero, .split, .help { grid-template-columns: 1fr; gap: 40px; } .split.r > :first-child { order: 0; } .band { padding: 64px 0; } .row, .grid { gap: 4px; } .row i { height: 20px; border-radius: 4px; } .phone { max-width: 280px; } }
+  @media (max-width: 800px) { .hero, .split, .help { grid-template-columns: 1fr; gap: 40px; } .split.r > :first-child { order: 0; } .band { padding: 64px 0; } .row, .grid { gap: 4px; } .row i { height: 20px; border-radius: 4px; } .phone { max-width: 280px; } .gear { grid-template-columns: 1fr; gap: 14px; } }
 </style>
 </head>
 <body>
@@ -66,6 +67,7 @@
     <img class="phone" src="img/phone-wait-de.jpg" data-en-src="img/phone-wait-en.jpg" width="720" height="1565" data-en-alt="Step by Step: the app shows the notes and asks for the next drum" alt="Schrittweise: Die App zeigt die Noten und fragt nach der Snare">
   </div>
   <div class="grid" id="grid" aria-hidden="true"></div>
+  <a class="gear" href="zubehoer.html"><img src="img/lpd8.jpg" width="1120" height="316" alt=""><span data-en="&lt;b&gt;Playing on an e-kit?&lt;/b&gt; This is the gear I’ve tested with Groovy Coach: a hub for click and MIDI, and a controller for tempo and volume. &lt;u&gt;See the gear →&lt;/u&gt;"><b>Du spielst am E-Drum?</b> Dieses Zubehör habe ich mit Groovy Coach getestet: ein Hub für Click und MIDI und ein Controller für Tempo und Lautstärke. <u>Zubehör ansehen →</u></span></a>
 </div>
 
 <div class="band"><div class="w split r dim">
