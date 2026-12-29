@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>StageCase – Musical Director für die Bühne</title>
 <!-- Startseite im Stil des App-Hauptmenues (public/start.html): Schriftzug kommt mittig und gleitet nach oben,
-     Moving Heads und Bodennebel, Case mit Alu-Ecken. Erste Lage = die drei Produkte; Klick oeffnet darunter (Fuge mit
+     Moving Heads und Bodennebel, Case mit Alu-Ecken. Erste Lage = die drei StageCase-Produkte und Groovy Coach; Klick oeffnet darunter (Fuge mit
      Verschluss) die Menuekacheln des Produkts; Klick auf eine Menuekachel oeffnet die dritte Lage mit den Kacheln der
      Unterseite (live/#id oeffnet dort den Rundgang). Oben ein Link zur Buehne (stage.js). -->
 <style>
@@ -163,12 +163,6 @@
   .end .row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
   .pill { text-decoration: none; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--c); color: var(--c); font-weight: 700; }
   .pill.sc { --c: var(--sc); } .pill.go { --c: var(--go); }
-  .gc { display: flex; align-items: center; gap: 22px; margin: 72px 0 0; padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line); font-size: 14px; } .gc:hover { border-color: var(--faint); }
-  .gl { flex: 1; display: flex; align-items: center; gap: 16px; color: var(--faint); text-decoration: none; } .gl img { width: 48px; height: 48px; border-radius: 11px; flex: none; } .gl > span { flex: 1; } .gl b { display: block; font-size: 15px; color: var(--fg); } .gl em { font-style: normal; white-space: nowrap; } .gl:hover em { color: var(--fg); }
-  .gs { flex: none; } .gs img { display: block; width: 132px; height: auto; }   /* offizielles Apple-Abzeichen, unveraendert */
-  .gk { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9px; color: var(--fg); font-weight: 600; text-decoration: none; } .gk:hover { border-color: var(--faint); }
-  @media (max-width: 900px) { .gc { flex-wrap: wrap; } .gl { flex-basis: 100%; } }
-  @media (max-width: 600px) { .gc { flex-direction: column; align-items: flex-start; gap: 16px; } .gl { flex-wrap: wrap; } .gl > span { flex: 1 1 60%; } }
   footer { position: relative; z-index: 1; max-width: 1180px; margin: 26px auto 0; padding: 18px 24px 40px; color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--faint); margin-left: 14px; text-decoration: none; } footer a:hover { color: var(--fg); }
   .note { position: fixed; left: 12px; bottom: 12px; z-index: 30; background: #ffd60a; color: #2a2300; font: 700 12px -apple-system, Helvetica, Arial; padding: 6px 10px; border-radius: 8px; }
@@ -232,6 +226,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="m-sc" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#34c759" stroke-width="44" stroke-linecap="round"/><path d="M256 256 V154 A102 102 0 1 1 154 256 Z" fill="#ff9f0a"/></symbol>
   <symbol id="m-go" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#0a84ff" stroke-width="44" stroke-linecap="round"/><path d="M212 178 L344 256 L212 334 Z" fill="#ff9f0a" stroke="#ff9f0a" stroke-width="28" stroke-linejoin="round"/></symbol>
+  <symbol id="m-gc" viewBox="0 0 100 100"><rect x="12" y="22" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="32" y="22" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="52" y="22" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="72" y="22" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="12" y="42" width="16" height="16" rx="4" fill="#3a3a42"/><rect x="32" y="42" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="52" y="42" width="16" height="16" rx="4" fill="#3a3a42"/><rect x="72" y="42" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="12" y="62" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="32" y="62" width="16" height="16" rx="4" fill="#3a3a42"/><rect x="52" y="62" width="16" height="16" rx="4" fill="#ffcc1a"/><rect x="72" y="62" width="16" height="16" rx="4" fill="#3a3a42"/></symbol>
   <symbol id="m-pl" viewBox="0 0 512 512"><circle cx="256" cy="256" r="176" fill="none" stroke="#2a2a30" stroke-width="44"/><path d="M256 80 A176 176 0 1 1 80 256" fill="none" stroke="#bf5af2" stroke-width="44" stroke-linecap="round"/><rect x="164" y="182" width="184" height="148" rx="24" fill="#ff9f0a"/><path d="M236 222 L294 256 L236 290 Z" fill="#0b0b0d" stroke="#0b0b0d" stroke-width="14" stroke-linejoin="round"/></symbol>
 </svg>
 <main>
@@ -289,7 +284,6 @@
     <h3 style="margin:0;font:800 clamp(26px,3.6vw,36px) 'Avenir Next',-apple-system,Helvetica,Arial;letter-spacing:-.02em" data-en="Try everything for 14 days – free.">14 Tage alles ausprobieren – kostenlos.</h3>
     <div class="row"><a class="pill sc" href="downloads/" data-en="Try StageCase">StageCase testen</a><a class="pill go" href="go/" data-en="Discover StageCase Go">StageCase Go ansehen</a></div>
   </section>
-  <div class="gc"><a class="gl" href="groovy-coach/"><img src="groovy-coach/icon-512.png" alt="" width="48" height="48"><span><b data-en="For drummers: Groovy Coach">Für Drummer: Groovy Coach</b><span data-en="Learn grooves on your e-drums, hit by hit. Free for iPhone and iPad.">Grooves lernen am E&#8209;Drum, Schlag für Schlag. Kostenlos für iPhone und iPad.</span></span><em data-en="Take a look →">Ansehen →</em></a><a class="gs" href="https://apps.apple.com/app/id6851546681" target="_blank" rel="noopener" data-en="&lt;img src=&quot;img/appstore-en-us.svg&quot; alt=&quot;Download Groovy Coach on the App Store&quot; width=&quot;132&quot; height=&quot;44&quot;&gt;"><img src="img/appstore-de-de.svg" alt="Groovy Coach im App Store laden" width="132" height="44"></a><a class="gk" href="https://buymeacoffee.com/hennydrums" target="_blank" rel="noopener" data-en="☕ Buy me a coffee">☕ Spendier mir einen Kaffee</a></div>
 </div>
 <footer><span>© Casework Software – Hendrik Holthaus<br><small data-en="Ableton and Live are trademarks of Ableton AG. StageCase is not a product of Ableton. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.">Ableton und Live sind Marken der Ableton AG. StageCase ist kein Produkt von Ableton. Apple, das Apple Logo, iPhone und iPad sind Marken der Apple Inc. App Store ist eine Dienstleistungsmarke der Apple Inc.</small></span><span><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="https://www.youtube.com/@StageCaseApp" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/stagecaseapp/" target="_blank" rel="noopener">Instagram</a></span></footer>
 <div id="fog" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -375,6 +369,15 @@
             { ic: '↩', c: '#0a84ff', t: pair('Send back', 'Zurückschicken'), d: pair('Changes return to StageCase as a pack', 'Änderungen gehen als Paket zurück'), info: 1 }] },
         { id: 'store', ic: '', c: '#bf5af2', t: pair('App Store', 'App Store'), d: pair('Free for iPad and iPhone', 'Kostenlos für iPad und iPhone'), href: 'https://apps.apple.com/app/id6840554576', ext: 1, store: 1 },
       ] },
+    { id: 'gc', mark: 'm-gc', c: '#ffcc1a', rgb: ['255,204,26', '255,120,60'], tag: pair('For drummers', 'Für Drummer'), name: 'Groovy <i style="margin-left:0">Coach</i>', href: 'groovy-coach/',
+      d: pair('Learn grooves on your e-drums, hit by hit.', 'Grooves lernen am E\u2011Drum, Schlag für Schlag.'),
+      pr: pair('<strong>free</strong> for iPhone and iPad', '<strong>kostenlos</strong> für iPhone und iPad'),
+      menu: [
+        { ic: '🥁', c: '#ffcc1a', t: pair('All about Groovy Coach', 'Alles über Groovy Coach'), d: pair('Pictures, features and questions', 'Bilder, Funktionen und Fragen'), href: 'groovy-coach/' },
+        { ic: '🔌', c: '#64d2ff', t: pair('Accessories', 'Zubehör'), d: pair('Hub and controller, tested', 'Hub und Controller, selbst getestet'), href: 'groovy-coach/zubehoer.html' },
+        { ic: '', c: '#ffcc1a', t: pair('App Store', 'App Store'), d: pair('Free for iPhone and iPad', 'Kostenlos für iPhone und iPad'), href: 'https://apps.apple.com/app/id6851546681', ext: 1, store: 1 },
+        { ic: '☕', c: '#ff9f0a', t: pair('Buy me a coffee', 'Spendier mir einen Kaffee'), d: pair('Support Groovy Coach', 'Groovy Coach unterstützen'), href: 'https://buymeacoffee.com/hennydrums', ext: 1 },
+      ] },
   ];
 
   // ------------------------------------------------------------ Sprache
@@ -404,8 +407,8 @@
     requestAnimationFrame(() => { nav.classList.add('in'); setTimeout(() => { for (const t of nav.children) t.classList.add('landed'); }, 900 + nav.children.length * 60); });
   }
   function renderL1(animate) {
-    const c = cols(3, 3); $('L1').style.setProperty('--cols', c);
-    $('L1').innerHTML = PROD.map((p, i) => `<button type="button" class="tile${prod === p ? ' sel' : ''}" data-i="${i}" style="--c:${p.c};${fly(i, 3, c)}" aria-expanded="${prod === p}">
+    const c = cols(PROD.length, 3); $('L1').style.setProperty('--cols', c);
+    $('L1').innerHTML = PROD.map((p, i) => `<button type="button" class="tile${prod === p ? ' sel' : ''}" data-i="${i}" style="--c:${p.c};${fly(i, PROD.length, c)}" aria-expanded="${prod === p}">
       <span class="ic"><svg><use href="#${p.mark}"/></svg></span><span class="tag">${esc(L(p.tag))}</span><b>${p.name}</b><span>${L(p.d)}</span>${p.x ? `<span class="x">${L(p.x)}</span>` : ''}<span class="pr">${L(p.pr)}</span><i class="chev"></i></button>`).join('');
     $('L1').classList.toggle('picked', !!prod);
     if (animate) land($('L1')); else { $('L1').classList.add('in'); for (const t of $('L1').children) t.classList.add('landed'); }
