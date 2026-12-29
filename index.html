@@ -128,7 +128,8 @@
   .first .tile .pr { color: var(--faint); font-size: 12px; margin-top: 4px; }
   .first .tile .x { color: var(--fg); font-weight: 800; font-size: 13px; margin-top: 6px; }
   .first .tile .pr strong { color: var(--fg); font-weight: 700; }
-  .first .tile .appb { align-self: flex-start; display: block; line-height: 0; margin: 10px 0 6px; } .first .tile .go { opacity: 1; } .first .tile .appb img { height: 40px; width: auto; }   /* offizielles Apple-Abzeichen, unveraendert */
+  .first .tile .appb { align-self: flex-start; display: block; line-height: 0; margin: 10px 0 6px; } .first .tile .go { opacity: 1; }
+  .first .tile .cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; } .first .tile .appb { position: relative; z-index: 2; } .first .tile a:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; } .first .tile .appb img { height: 40px; width: auto; }   /* offizielles Apple-Abzeichen, unveraendert */
   .first .tile .chev { position: absolute; left: 50%; bottom: 5px; width: 10px; height: 10px; margin-left: -5px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint);
     transform: rotate(45deg); opacity: .5; transition: transform .3s, opacity .2s, border-color .2s; }
   .first .tile:hover .chev { opacity: 1; border-color: var(--c); }
@@ -351,10 +352,10 @@
             { ic: '●', c: '#ff9f0a', t: pair('Go Pro · 129 €', 'Go Pro · 129 €'), d: pair('Plus in-ear, lights and devices', 'Dazu In-Ear, Licht und Geräte'), href: 'go/#preise' },
             { ic: '?', c: '#8e8e93', t: pair('Questions', 'Häufige Fragen'), d: pair('Interface, switching, Windows', 'Interface, Umstieg, Windows'), href: 'go/#fragen' }] },
       ] },
-    { id: 'pl', mark: 'm-pl', c: '#bf5af2', rgb: ['191,90,242', '255,159,10'], tag: pair('iPad & iPhone app', 'App für iPad & iPhone'), name: 'Stage<em>Case</em><i>Player</i>', page: 'player/',
+    { id: 'pl', mark: 'm-pl', c: '#bf5af2', rgb: ['191,90,242', '255,159,10'], tag: pair('iPad & iPhone app', 'App für iPad & iPhone'), name: 'Stage<em>Case</em><i>Player</i>', page: 'player/', app: 'https://apps.apple.com/app/id6840554576',
       d: pair('For practising at home: your part off, the rest feels like rehearsal and gig – <strong>no Ableton Live</strong>.', 'Zum Üben zu Hause: deine Spur aus, der Rest wie bei Probe und Gig – <strong>ohne Ableton Live</strong>.'),
       pr: pair('<strong>free</strong> on the App Store', '<strong>kostenlos</strong> im App Store'), },
-    { id: 'gc', mark: 'm-gc', c: '#ffcc1a', rgb: ['255,204,26', '255,120,60'], tag: pair('For drummers', 'Für Drummer'), name: 'Groovy <i style="margin-left:0">Coach</i>', page: 'groovy-coach/',
+    { id: 'gc', mark: 'm-gc', c: '#ffcc1a', rgb: ['255,204,26', '255,120,60'], tag: pair('For drummers', 'Für Drummer'), name: 'Groovy <i style="margin-left:0">Coach</i>', page: 'groovy-coach/', app: 'https://apps.apple.com/app/id6851546681',
       d: pair('Learn grooves on your e-drums, hit by hit.', 'Grooves lernen am E\u2011Drum, Schlag für Schlag.'),
       pr: pair('<strong>free</strong> for iPhone and iPad', '<strong>kostenlos</strong> für iPhone und iPad'), },
   ];
@@ -388,9 +389,9 @@
   function renderL1(animate) {
     const c = cols(PROD.length, 3); $('L1').style.setProperty('--cols', c);
     $('L1').innerHTML = PROD.map((p, i) => {
-      const st = `data-i="${i}" style="--c:${p.c};${fly(i, PROD.length, c)}"`, sel = prod === p;   // page: Apps ohne Menue -- die ganze Kachel ist ein Link auf die Unterseite
-      return `${p.page ? `<a class="tile" href="${p.page}" ${st}>` : `<button type="button" class="tile${sel ? ' sel' : ''}" ${st} aria-expanded="${sel}">`}
-      <span class="ic"><svg><use href="#${p.mark}"/></svg></span><span class="tag">${esc(L(p.tag))}</span><b>${p.name}</b><span>${L(p.d)}</span>${p.x ? `<span class="x">${L(p.x)}</span>` : ''}<span class="pr">${L(p.pr)}</span>${p.page ? `<span class="appb"><img src="img/appstore-${de ? 'de-de' : 'en-us'}.svg" alt="${de ? 'Laden im App Store' : 'Download on the App Store'}" width="120" height="40"></span><em class="go">${de ? 'ansehen →' : 'open →'}</em></a>` : '<i class="chev"></i></button>'}`; }).join('');
+      const st = `data-i="${i}" style="--c:${p.c};${fly(i, PROD.length, c)}"`, sel = prod === p;   // page: Apps ohne Menue -- die Kachel fuehrt auf die Unterseite (.cover liegt darueber), das Abzeichen direkt in den App Store
+      return `${p.page ? `<div class="tile" ${st}><a class="cover" href="${p.page}" aria-label="${p.name.replace(/<[^>]+>/g, ' ').replace(/ +/g, ' ').replace('Stage Case', 'StageCase').trim()}"></a>` : `<button type="button" class="tile${sel ? ' sel' : ''}" ${st} aria-expanded="${sel}">`}
+      <span class="ic"><svg><use href="#${p.mark}"/></svg></span><span class="tag">${esc(L(p.tag))}</span><b>${p.name}</b><span>${L(p.d)}</span>${p.x ? `<span class="x">${L(p.x)}</span>` : ''}<span class="pr">${L(p.pr)}</span>${p.page ? `<a class="appb" href="${p.app}" target="_blank" rel="noopener"><img src="img/appstore-${de ? 'de-de' : 'en-us'}.svg" alt="${de ? 'Laden im App Store' : 'Download on the App Store'}" width="120" height="40"></a><em class="go">${de ? 'ansehen →' : 'open →'}</em></div>` : '<i class="chev"></i></button>'}`; }).join('');
     $('L1').classList.toggle('picked', !!prod);
     if (animate) land($('L1')); else { $('L1').classList.add('in'); for (const t of $('L1').children) t.classList.add('landed'); }
   }
